@@ -73,6 +73,10 @@ No analytics, no crash reporting, no telemetry, no ads and no tracking. The only
 
 After you sign in at your server's own page, the apps return through links.smaltino.org. That address keeps no access or error logs.
 
+## Who runs Smaltino
+
+Smaltino, its push gateway, its update server, links.smaltino.org and the homeserver cluephone.org are run by Sander Plas (Oele on GitHub, `@oele:cluephone.org` on Matrix).
+
 ## Questions
 
-Ask in [#smaltino:cluephone.org](https://matrix.to/#/#smaltino:cluephone.org) on Matrix, or open an issue on [GitHub](https://github.com/Oele/smaltino/issues). The maintainer is Oele on GitHub, `@oele:cluephone.org` on Matrix.
+Write to [android@smaltino.org](mailto:android@smaltino.org), ask in [#smaltino:cluephone.org](https://matrix.to/#/#smaltino:cluephone.org) on Matrix, or open an issue on [GitHub](https://github.com/Oele/smaltino/issues).
