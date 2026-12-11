@@ -79,4 +79,4 @@ Smaltino, its push gateway, its update server, links.smaltino.org and the homese
 
 ## Questions
 
-Write to [android@smaltino.org](mailto:android@smaltino.org), ask in [#smaltino:cluephone.org](https://matrix.to/#/#smaltino:cluephone.org) on Matrix, or open an issue on [GitHub](https://github.com/Oele/smaltino/issues).
+Write to [hello@smaltino.org](mailto:hello@smaltino.org), ask in [#smaltino:cluephone.org](https://matrix.to/#/#smaltino:cluephone.org) on Matrix, or open an issue on [GitHub](https://github.com/Oele/smaltino/issues).
