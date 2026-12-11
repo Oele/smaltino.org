@@ -19,7 +19,7 @@ The web app fills in cluephone.org as the homeserver, a server run by the Smalti
 
 ## Calls
 
-Sound, video and screen sharing go through the media server (SFU) your homeserver names. In encrypted rooms they are end-to-end encrypted, so the media server cannot see or hear them; it does see who is in the call and their IP addresses.
+Sound, video and screen sharing go through the media server (SFU) your homeserver names. In encrypted rooms they are end-to-end encrypted, so the media server cannot see or hear them. It does see who is in the call and when, their IP addresses, who is speaking at any moment, and how much audio and video each sends.
 
 ## Encryption keys
 
