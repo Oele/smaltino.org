@@ -1,0 +1,30 @@
++++
+title = "Calls"
+description = "Smaltino's voice and video calls run on vermiculatum, a Rust library for MatrixRTC, and work with Element Web and Element X."
+
+[extra]
+eyebrow = "Voice and video calls"
+lede = "End-to-end encrypted calls with MatrixRTC, the proposed Matrix standard for voice and video."
++++
+
+Calls in Smaltino are handled by **vermiculatum**, a Rust library for MatrixRTC, the proposed Matrix standard for voice and video calls (MSC4143 and related proposals). vermiculatum does the Matrix side of a call: it announces who is in the call and keeps that announcement alive, lets the room know a call has started so other apps ring, and hands out the keys that encrypt the audio and video end to end. The media itself travels through the LiveKit SFU of the homeserver.
+
+vermiculatum speaks the same formats as Element Call, so it can share a call with Element Web and Element X. It is a separate project under the MIT or Apache-2.0 licence, so other Matrix apps can use it too. It is written from the public Matrix proposals and the Apache-2.0 matrix-js-sdk, not from any AGPL implementation.
+
+Source: [Oele/vermiculatum](https://github.com/Oele/vermiculatum) on GitHub.
+
+## What vermiculatum was tested with
+
+All calls below were end-to-end encrypted two-way video unless said otherwise. These are vermiculatum's own tests.
+
+| Date | Tested with | What worked |
+|---|---|---|
+| 2026-11-13 | Element Call in Element Web 1.12.35 | Two-way encrypted video; new keys when someone joins later; also in an unencrypted room |
+| 2026-11-13 | Element X 26.11.0 on Android | Two-way encrypted video; Element X shows the ongoing call and the "call started" notification vermiculatum sends |
+| 2026-11-13 | FluffyChat on Android | Two-way encrypted video |
+| 2026-11-13 | Synapse 1.164.2 with LiveKit and the standalone token service | Encrypted calls; memberships as sticky events (MSC4354) |
+| 2026-11-13 | Two federated Synapse 1.164.2 homeservers, each with its own SFU | An encrypted call between members of the two servers, each publishing on its own server's SFU |
+| 2026-11-13 | A web browser (WebAssembly build, headless Chromium) | The library's Matrix bridge runs in the browser |
+| 2026-12-01 | Element Call in Element Web 1.12.35 | Memberships sent as encrypted sticky events, read by devices that joined later, also across federation |
+| 2026-12-08 | Element Web 1.12.35 | Rings for vermiculatum's call notification |
+| 2026-12-09 to 2026-12-11 | asaroton with built-in calls (musivum), last on LiveKit v1.14.0 | Two vermiculatum clients: encrypted video with simulcast and key rotation |

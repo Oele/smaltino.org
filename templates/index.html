@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block main %}
+{% set x = section.extra %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">{{ x.eyebrow }}</p>
+      <h1>{{ x.heading | safe }}</h1>
+      <p class="lede">{{ x.lede }}</p>
+      <div class="actions">
+        {% for a in x.actions %}
+        <a class="btn {% if loop.first %}btn-primary{% else %}btn-secondary{% endif %}" href="{% if a.url is starting_with(pat="http") %}{{ a.url }}{% else %}{{ get_url(path=a.url) }}{% endif %}">{{ a.name }}{% if loop.first %} <span aria-hidden="true">→</span>{% endif %}</a>
+        {% endfor %}
+      </div>
+      <p class="small">{{ x.note }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="core-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="core-title">{{ x.core.title }}</h2>
+      <p>{{ x.core.text }}</p>
+    </div>
+    <div class="grid">
+      {% for app in x.apps %}
+      <div class="card">
+        <h3>{{ app.name }}</h3>
+        <p>{{ app.text | markdown(inline=true) | safe }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="does-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="does-title">What it does</h2></div>
+    <div class="grid">
+      {% for f in x.features %}
+      <div class="feature">
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section dark" aria-labelledby="calls-title">
+  <div class="wrap split">
+    <div class="wide">
+      <h2 id="calls-title">{{ x.calls.title }}</h2>
+      <p>{{ x.calls.text }}</p>
+      <p><a href="{{ get_url(path="/calls/") }}">What calls were tested with <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="inloggen" tabindex="-1" aria-labelledby="sign-in-title">
+  <div class="wrap split">
+    <div><h2 id="sign-in-title">Why do I see Smaltino when I sign in?</h2></div>
+    <div>
+      <p>When you sign in to Smaltino, your Matrix server may ask whether you want to let Smaltino access your account. The sign-in screen shows the app’s name and links to this page.</p>
+      <p>If you followed that link, return to the sign-in screen to allow access or cancel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="made-title">
+  <div class="wrap split">
+    <div class="wide">
+      <h2 id="made-title">How it was made</h2>
+      <p>{{ x.made }}</p>
+      <p><a href="{{ get_url(path="/made/") }}">Read how <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div class="card">
+      <h3>Talk with us</h3>
+      <p>Questions, ideas and problems: join <strong>{{ config.extra.room }}</strong> on Matrix, or open an issue on GitHub.</p>
+      <p><a href="{{ config.extra.room_url }}">Open the room</a> · <a href="https://github.com/Oele/smaltino/issues">Issues</a></p>
+    </div>
+  </div>
+</section>
+{% endblock main %}

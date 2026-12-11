@@ -1,0 +1,53 @@
+// smaltino.org: gold, from the Smaltino design system (Material 3 roles from the seed #C98A12).
+@import "family";
+
+:root {
+  --ground: #fff8f3;      // surface
+  --ground-2: #f8ecdf;    // surface-container
+  --ground-3: #f3e6da;    // surface-container-high
+  --card: #ffffff;
+  --code-ground: #fdf3e9;
+  --ink: #201b13;         // on-surface
+  --muted: #4f4539;       // on-surface-variant
+  --accent: #7e570f;      // primary
+  --accent-hover: #614000;
+  --on-accent: #ffffff;
+  --rule: #e3d5c4;
+  --outline: #817567;     // outline
+  --tick: #e0a21e;        // mark-mid
+  --band: #201b13;
+  --band-ink: #ede1d4;
+  --band-head: #fff8f3;
+  --band-muted: #d3c4b4;
+  --band-accent: #f3bd6e;
+  --btn-radius: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #18130b;
+    --ground-2: #251f17;
+    --ground-3: #201a12;
+    --card: #2f2921;
+    --code-ground: #120e08;
+    --ink: #ede1d4;
+    --muted: #d3c4b4;
+    --accent: #f3bd6e;
+    --accent-hover: #ffddb1;
+    --on-accent: #442b00;
+    --rule: #4f4539;
+    --outline: #9b8f80;
+    --tick: #f0b84a;
+    --band: #251f17;
+    --band-ink: #ede1d4;
+    --band-head: #fff8f3;
+    --band-muted: #d3c4b4;
+    --band-accent: #f3bd6e;
+  }
+}
+
+// The mark: a speech bubble in four tesserae of gold smalt.
+.mk-a { fill: #c98a12; } .mk-b { fill: #f2be3e; } .mk-c { fill: #e0a21e; } .mk-d { fill: #9c6608; }
+@media (prefers-color-scheme: dark) {
+  .mk-a { fill: #f0b84a; } .mk-b { fill: #fbdd8e; } .mk-c { fill: #f5c866; } .mk-d { fill: #d99a22; }
+}
