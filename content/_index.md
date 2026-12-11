@@ -23,7 +23,7 @@ text = "React over the core compiled to WebAssembly. Open it in your browser at 
 
 [[extra.apps]]
 name = "Android"
-text = "Jetpack Compose. What it keeps on the device is encrypted at rest."
+text = "Jetpack Compose with Material 3."
 
 [[extra.apps]]
 name = "iOS"

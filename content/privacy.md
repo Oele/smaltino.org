@@ -17,6 +17,10 @@ New rooms and all direct chats are end-to-end encrypted, so the server cannot re
 
 The web app fills in cluephone.org as the homeserver, a server run by the Smaltino project; you can change it. The Android and iOS apps fill in nothing.
 
+## Calls
+
+Sound, video and screen sharing go through the media server (SFU) your homeserver names. In encrypted rooms they are end-to-end encrypted, so the media server cannot see or hear them; it does see who is in the call and their IP addresses.
+
 ## Encryption keys
 
 Smaltino sets up cross-signing and a backup of your encryption keys on the server for you. The backup is protected by a recovery key that only you hold.
@@ -27,7 +31,7 @@ Smaltino sets up cross-signing and a backup of your encryption keys on the serve
 
 **Android without Google.** With UnifiedPush, the distributor you choose (its server, or UnifiedPush's public Matrix gateway) sees the event ID and room ID. With "Stay connected" there is no push at all: the app keeps its own connection to your homeserver.
 
-**Web.** The push gateway receives the room's name and the sender's name and passes them on, encrypted for your browser alone (RFC 8291), to your browser's push service (Google, Mozilla, Apple or Microsoft, depending on the browser). That push service sees only encrypted data.
+**Web.** The push gateway receives the room's name and the sender's name and passes them on, encrypted for your browser alone (RFC 8291), to your browser's push service (Google, Mozilla, Apple or Microsoft, depending on the browser). That push service sees only encrypted data. Each time the web app starts, your browser fetches the gateway's public key; the gateway then sees your IP address and your browser's user agent.
 
 The push gateway stores no notifications, and logs no message content, room IDs or event IDs.
 
@@ -47,11 +51,19 @@ Previews of links are fetched by your homeserver, never by your device. In encry
 
 ## Updates on Android
 
-The Android app installed outside Google Play asks Smaltino's update server for the latest version. That server sees your IP address and `smaltino/<version> (Android <release>)`: no account data, no device ID. In the coming weeks this moves to GitHub Releases; GitHub will then see the IP address of each check. The version from Google Play will not have this updater.
+The Android app installed outside Google Play asks Smaltino's update server for the latest version. That server sees your IP address and `smaltino/<version> (Android <release>)`: no account data, no device ID. The app also reads its map settings (which map tiles to use) from that server. In the coming weeks this moves to GitHub Releases; GitHub will then see the IP address of each check. The version from Google Play will not have this updater.
 
 ## On your device
 
-The Android and iOS apps keep each account's data encrypted with a random key held in the Android Keystore or the iOS Keychain. The web app's data in your browser is not encrypted by the app; your browser's own protection applies.
+The Android and iOS apps keep each account's data encrypted with a random key held in the Android Keystore or the iOS Keychain (on Android, for sign-ins since 19 November 2026 and where the Keystore works). The web app's data in your browser is not encrypted by the app; your browser's own protection applies.
+
+## Reading messages aloud
+
+If you use Siri, CarPlay or Android Auto, the messages they read out or send pass through Apple's or Google's systems.
+
+## Deleting your account
+
+In any of the apps, under your account's settings, after your password: Smaltino asks your homeserver to deactivate the account and, if you choose, to erase it. If your server signs you in on its own page, the app takes you to that page ("Manage account"). Your messages and account live on your homeserver; its operator's policy applies.
 
 ## What Smaltino does not do
 
