@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # The Features page is read from Oele/smaltino at build time: rebuild every day so it follows it.
+  schedule:
+    - cron: "41 4 * * *"
+  repository_dispatch:
+    types: [smaltino-features]
 
 permissions:
   contents: read
@@ -29,6 +34,14 @@ jobs:
           tar -xzf zola.tgz zola
           sudo install zola /usr/local/bin/zola
           rm zola zola.tgz
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Oele/smaltino
+          path: _smaltino
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Read the feature table
+        run: python3 scripts/import-features.py _smaltino
       - name: Build
         run: zola build
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

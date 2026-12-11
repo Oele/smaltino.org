@@ -51,3 +51,22 @@
 @media (prefers-color-scheme: dark) {
   .mk-a { fill: #f0b84a; } .mk-b { fill: #fbdd8e; } .mk-c { fill: #f5c866; } .mk-d { fill: #d99a22; }
 }
+
+// The Features page.
+.totals { list-style: none; margin: 0 0 2.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.totals .h3 { font-family: var(--sans); font-size: 1.1rem; font-weight: 500; letter-spacing: 0; }
+.totals .figure { font-family: var(--serif); font-size: 2rem; color: var(--ink); }
+.wide-prose { padding-bottom: 1rem; }
+.feature-section { padding-bottom: 3rem; }
+.feature-section h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 1.25rem; }
+table.features tbody th { font-weight: 400; }
+table.features .st { width: 7rem; text-align: center; white-space: nowrap; }
+.chip { display: inline-block; min-width: 4.5rem; padding: .15rem .6rem; border-radius: 999px; font-size: .85rem; font-weight: 500; }
+.chip-yes { background: var(--chip-yes-bg); color: var(--chip-yes); }
+.chip-partly { background: var(--chip-partly-bg); color: var(--chip-partly); }
+.chip-no { border: 1px solid var(--outline); color: var(--muted); }
+.chip-does-not-apply { color: var(--muted); }
+:root { --chip-yes: #2f4a1f; --chip-yes-bg: #d8ebc6; --chip-partly: #614000; --chip-partly-bg: #ffddb1; }
+@media (prefers-color-scheme: dark) {
+  :root { --chip-yes: #d8ebc6; --chip-yes-bg: #2f4a1f; --chip-partly: #ffddb1; --chip-partly-bg: #614000; }
+}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.extra.name }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block main %}
+{% set f = load_data(path="data/features.json") %}
+<div class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">{{ page.extra.eyebrow }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="lede">{{ page.extra.lede }}</p>
+    <p class="source-note"><span>Read from <a href="{{ f.source_url }}"><code>docs/FEATURES.md</code></a> in Oele/smaltino at <a href="{{ f.commit_url }}"><code>{{ f.commit }}</code></a>, {{ f.commit_date }}: {{ f.features }} features.</span></p>
+  </header>
+  <ul class="totals" aria-label="Totals">
+    {% for t in f.totals %}
+    <li class="card"><h2 class="h3">{{ t.client }}</h2><p><span class="figure">{{ t.yes }}</span> of {{ t.applies }} features that apply{% if t.partly > 0 %}, {{ t.partly }} partly{% endif %}</p></li>
+    {% endfor %}
+  </ul>
+  <div class="prose wide-prose">{{ page.content | safe }}</div>
+  {% for sec in f.sections %}
+  <section class="feature-section" aria-labelledby="sec-{{ loop.index }}">
+    <h2 id="sec-{{ loop.index }}">{{ sec.title }}</h2>
+    <div class="table-scroll">
+      <table class="features">
+        <thead><tr><th scope="col">Feature</th>{% for c in f.clients %}<th scope="col" class="st">{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for r in sec.rows %}
+          <tr>
+            <th scope="row">{{ r.feature | markdown(inline=true) | safe }}</th>
+            {% for s in r.status %}<td class="st"><span class="chip chip-{{ s | replace(from=" ", to="-") }}">{% if s == "does not apply" %}n/a{% else %}{{ s | capitalize }}{% endif %}</span></td>{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock main %}

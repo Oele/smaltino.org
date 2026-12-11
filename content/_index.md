@@ -1,21 +1,21 @@
 +++
 title = "Smaltino"
-description = "Smaltino is an open source chat app for Matrix, for the web, Android and iOS. Open the web app or learn how to sign in with your Matrix account."
+description = "Smaltino is an open-source chat app for Matrix, for the web, Android and iOS, built on a single Rust core."
 
 [extra]
-eyebrow = "Open source chat for Matrix · Web, Android, iOS"
+eyebrow = "Open-source chat for Matrix · Web, Android, iOS"
 heading = "Your conversations on <em>Matrix.</em>"
-lede = "Smaltino is a chat app for the web, Android and iOS. Sign in with your Matrix account to send messages, share photos and make calls, also with people on other Matrix servers."
-note = "Apache-2.0 · Works with your Matrix account on any homeserver"
+lede = "Smaltino is an open-source chat app for Matrix, the open network for secure, decentralised messaging. Sign in with your Matrix account on any homeserver, on the web, on Android and on iOS."
+note = "In active development. The web app is live; the Android and iOS apps are in testing, on their way to Google Play and the App Store."
 actions = [
   { name = "Open the web app", url = "https://chat.cluephone.org/" },
-  { name = "Source on GitHub", url = "https://github.com/Oele/smaltino" },
+  { name = "Download", url = "/download/" },
 ]
 made = "Smaltino is written by AI agents, each project in the family with its own agent session, working together with the maintainer in a Matrix room. The maintainer decides what is built and how it looks. Nothing here is claimed until it has been tested on real clients and servers."
 
 [extra.core]
 title = "One core, three apps"
-text = "Everything a Matrix client does that is not drawing pixels lives in one Rust core on top of matrix-rust-sdk. Each platform gets a thin, native interface over it, so what one app can do is only a screen away for the others."
+text = "All three apps share one core written in Rust on top of the Matrix Rust SDK, so they work the same way and gain new features together. Each platform gets a thin, native interface over it."
 
 [[extra.apps]]
 name = "Web"
@@ -30,24 +30,24 @@ name = "iOS"
 text = "SwiftUI, with iOS’s own sheets, alerts and text sizes. The youngest of the three."
 
 [[extra.features]]
-title = "End-to-end encryption"
-text = "Recovery key, key backup and device verification. Signing out warns you before encrypted messages would be lost."
+title = "Sign in your way"
+text = "With a password, with your server’s own sign-in page (OAuth 2.0 or single sign-on), or with a QR code shown by a device that is already signed in."
 
 [[extra.features]]
-title = "Fast to open"
-text = "Sliding sync loads the rooms you look at first."
+title = "Encrypted by default"
+text = "New rooms and direct chats are end-to-end encrypted, with device verification and a key backup protected by your recovery key."
 
 [[extra.features]]
 title = "Voice and video calls"
-text = "Encrypted MatrixRTC calls that work with other Matrix apps."
+text = "Audio, video and screen sharing with MatrixRTC, end-to-end encrypted in encrypted rooms."
 
 [[extra.features]]
-title = "Conversations"
-text = "Replies, edits, reactions, formatted text, pictures and files."
+title = "Everything a conversation needs"
+text = "Threads, spaces, polls, voice messages, location sharing, and search inside encrypted rooms."
 
 [[extra.features]]
-title = "Rooms and people"
-text = "Direct chats, rooms and invitations. Look at a room before you join it."
+title = "More than one account"
+text = "Several accounts on one device, and Android Auto in the car."
 
 [[extra.features]]
 title = "In your language"
@@ -55,5 +55,5 @@ text = "English, Dutch and Spanish, with the same words in all three apps."
 
 [extra.calls]
 title = "Calls, on vermiculatum"
-text = "Smaltino’s calls run on vermiculatum, a Rust library for MatrixRTC call signalling under the MIT or Apache-2.0 licence. It speaks the same formats as Element Call, so a call can be shared with Element Web and Element X."
+text = "Smaltino’s calls run on vermiculatum, a Rust library for MatrixRTC call signalling under the MIT or Apache-2.0 licence. vermiculatum speaks the same formats as Element Call, so it can share a call with Element Web and Element X."
 +++

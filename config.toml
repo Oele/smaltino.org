@@ -21,7 +21,11 @@ room = "#smaltino:cluephone.org"
 room_url = "https://matrix.to/#/#smaltino:cluephone.org"
 
 nav = [
+  { name = "Features", url = "/features/" },
+  { name = "Download", url = "/download/" },
   { name = "Calls", url = "/calls/" },
+  { name = "Privacy", url = "/privacy/" },
+  { name = "Help", url = "/help/" },
   { name = "How it was made", url = "/made/" },
   { name = "GitHub", url = "https://github.com/Oele/smaltino" },
 ]
@@ -32,9 +36,10 @@ fine = "No cookies, no trackers. Smaltino is open source under the Apache Licens
 title = "Smaltino"
 links = [
   { name = "Open the web app", url = "https://chat.cluephone.org/" },
-  { name = "Calls", url = "/calls/" },
-  { name = "How it was made", url = "/made/" },
-  { name = "Licence: Apache-2.0", url = "https://github.com/Oele/smaltino/blob/main/LICENSE" },
+  { name = "Features", url = "/features/" },
+  { name = "Download", url = "/download/" },
+  { name = "Privacy", url = "/privacy/" },
+  { name = "Help", url = "/help/" },
 ]
 
 [[extra.footer]]

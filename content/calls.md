@@ -1,6 +1,6 @@
 +++
 title = "Calls"
-description = "Smaltino's voice and video calls run on vermiculatum, a Rust library for MatrixRTC, and work with Element Web and Element X."
+description = "Smaltino's voice and video calls run on vermiculatum, a Rust library for MatrixRTC, and share calls with Element X (tested 2026-12-11)."
 
 [extra]
 eyebrow = "Voice and video calls"
@@ -12,6 +12,12 @@ Calls in Smaltino are handled by **vermiculatum**, a Rust library for MatrixRTC,
 vermiculatum speaks the same formats as Element Call, so it can share a call with Element Web and Element X. It is a separate project under the MIT or Apache-2.0 licence, so other Matrix apps can use it too. It is written from the public Matrix proposals and the Apache-2.0 matrix-js-sdk, not from any AGPL implementation.
 
 Source: [Oele/vermiculatum](https://github.com/Oele/vermiculatum) on GitHub.
+
+## What Smaltino was tested with
+
+| Date | Tested with | What worked |
+|---|---|---|
+| 2026-12-11 | Element X on an iPhone | A call from Smaltino's web app, with video in both directions |
 
 ## What vermiculatum was tested with
 
