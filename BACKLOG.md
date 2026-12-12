@@ -21,6 +21,8 @@
 
 ## Later
 
+- [ ] `/privacy/`: bundled link previews (MSC4095), once smaltino releases them: the sender's server then sees a
+      link it bundles a preview for, also in encrypted rooms. Wait for smaltino's facts.
 - [ ] An "Open in Smaltino" button beside "Open the room", once smaltino has room links (`matrix:` and
       links.smaltino.org); smaltino will say when. matrix.to does not list Smaltino.
 - [ ] A repository_dispatch token so the product repos can trigger a rebuild (the maintainer's call); until then
