@@ -14,9 +14,9 @@
 - [x] Live on GitHub Pages, 2026-12-12: custom domain smaltino.org (www redirects), certificate approved,
       Enforce HTTPS on. DNS by the maintainer. Private vulnerability reporting on; SECURITY.md added.
       `/` answers 200 with `id="inloggen"`; links.smaltino.org stays on the maintainer's own server.
+- [x] The repository's website field points to the site (the maintainer's yes). 2026-12-12.
 
 ## Later
 
-- [ ] The repository's website field, if the maintainer says yes.
 - [ ] A repository_dispatch token so the product repos can trigger a rebuild (the maintainer's call); until then
       the daily scheduled build picks up their changes.
