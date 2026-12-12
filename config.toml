@@ -48,8 +48,8 @@ links = [
 [[extra.footer]]
 title = "The family"
 links = [
-  { name = "asaroton, the homeserver", url = "https://asaroton.org/" },
-  { name = "vermiculatum, call signalling", url = "https://github.com/Oele/vermiculatum" },
+  { name = "Asaroton, the homeserver", url = "https://asaroton.org/" },
+  { name = "Vermiculatum, call signalling", url = "https://github.com/Oele/vermiculatum" },
 ]
 
 [[extra.footer]]

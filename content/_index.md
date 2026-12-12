@@ -85,6 +85,6 @@ title = "In your language"
 text = "English, Dutch and Spanish, with the same words in all three apps."
 
 [extra.calls]
-title = "Calls, on vermiculatum"
-text = "Smaltino’s calls run on vermiculatum, a Rust library for MatrixRTC call signalling under the MIT or Apache-2.0 licence. vermiculatum speaks the same formats as Element Call, so it can share a call with Element Web and Element X."
+title = "Calls, on Vermiculatum"
+text = "Smaltino’s calls run on Vermiculatum, a Rust library for MatrixRTC call signalling under the MIT or Apache-2.0 licence. Vermiculatum speaks the same formats as Element Call, so it can share a call with Element Web and Element X."
 +++
