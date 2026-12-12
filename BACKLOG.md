@@ -3,9 +3,6 @@
 ## Waiting for facts (from the smaltino agent)
 
 - [ ] `/download/`: the GitHub Releases link once the first APK release exists; Play Store and App Store links.
-- [ ] `/terms/` (Community rules) is ready on the local branch `terms`: merge to main when smaltino says it merges
-      its store release (the page describes features of that release). The 24-hour reply sentence is in (the
-      maintainer's yes, 2026-12-12).
 
 
 ## Done
@@ -18,6 +15,7 @@
       Enforce HTTPS on. DNS by the maintainer. Private vulnerability reporting on; SECURITY.md added.
       `/` answers 200 with `id="inloggen"`; links.smaltino.org stays on the maintainer's own server.
 - [x] The repository's website field points to the site (the maintainer's yes). 2026-12-12.
+- [x] `/terms/` (Community rules), live with smaltino's store release (`b1e4553`). 2026-12-12.
 
 ## Later
 
