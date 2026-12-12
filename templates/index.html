@@ -9,7 +9,7 @@
       <p class="lede">{{ x.lede }}</p>
       <div class="actions">
         {% for a in x.actions %}
-        <a class="btn {% if loop.first %}btn-primary{% else %}btn-secondary{% endif %}" href="{% if a.url is starting_with(pat="http") %}{{ a.url }}{% else %}{{ get_url(path=a.url) }}{% endif %}">{{ a.name }}{% if loop.first %} <span aria-hidden="true">→</span>{% endif %}</a>
+        <a class="btn {% if loop.first %}btn-primary{% else %}btn-secondary{% endif %}" href="{% if a.url is starting_with(pat="http") %}{{ a.url }}{% else %}{{ get_url(path=a.url, trailing_slash=a.url is ending_with(pat="/")) }}{% endif %}">{{ a.name }}{% if loop.first %} <span aria-hidden="true">→</span>{% endif %}</a>
         {% endfor %}
       </div>
       <p class="small">{{ x.note }}</p>
@@ -69,7 +69,7 @@
     <div class="wide">
       <h2 id="calls-title">{{ x.calls.title }}</h2>
       <p>{{ x.calls.text }}</p>
-      <p><a href="{{ get_url(path="/calls/") }}">What calls were tested with <span aria-hidden="true">→</span></a></p>
+      <p><a href="{{ get_url(path="/calls/", trailing_slash=true) }}">What calls were tested with <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
 </section>
@@ -89,7 +89,7 @@
     <div class="wide">
       <h2 id="made-title">How it was made</h2>
       <p>{{ x.made }}</p>
-      <p><a href="{{ get_url(path="/made/") }}">Read how <span aria-hidden="true">→</span></a></p>
+      <p><a href="{{ get_url(path="/made/", trailing_slash=true) }}">Read how <span aria-hidden="true">→</span></a></p>
     </div>
     <div class="card">
       <h3>Talk with us</h3>
