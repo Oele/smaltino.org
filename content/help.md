@@ -15,6 +15,10 @@ Join [#smaltino:cluephone.org](https://matrix.to/#/#smaltino:cluephone.org) on M
 
 Open an issue on GitHub: [Oele/smaltino/issues](https://github.com/Oele/smaltino/issues). Say which app (web, Android or iOS) and which version, what you did, what you expected and what happened.
 
+## Security problems
+
+Please don't open an issue. Use "Report a vulnerability" under the Security tab of [Oele/smaltino](https://github.com/Oele/smaltino/security), or write to [hello@smaltino.org](mailto:hello@smaltino.org) and say it is about security. See [SECURITY.md](https://github.com/Oele/smaltino/blob/main/SECURITY.md).
+
 ## Help build it
 
 The build and test steps are in the [README](https://github.com/Oele/smaltino#readme). Every feature must work on all three apps; [the feature table](@/features.md) shows what each one still lacks. How the code is laid out, and its rules, are in [ARCHITECTURE.md](https://github.com/Oele/smaltino/blob/main/docs/ARCHITECTURE.md).

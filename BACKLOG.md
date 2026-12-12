@@ -2,7 +2,6 @@
 
 ## Waiting for facts (from the smaltino agent)
 
-- [ ] The security line on `/help/`, once smaltino confirms how vulnerabilities are reported.
 - [ ] `/download/`: the GitHub Releases link once the first APK release exists; Play Store and App Store links.
 
 - [ ] Screenshots of web, Android and iOS, light and dark (expected 2026-12-12 morning), in the home page's hero.
