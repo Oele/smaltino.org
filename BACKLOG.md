@@ -3,6 +3,9 @@
 ## Waiting for facts (from the smaltino agent)
 
 - [ ] `/download/`: the GitHub Releases link once the first APK release exists; Play Store and App Store links.
+- [ ] `/terms/` (Community rules) is ready on the local branch `terms`: merge to main when smaltino says it merges
+      its store release (the page describes features of that release). Add the 24-hour reply sentence only if
+      the maintainer says yes.
 
 
 ## Done
