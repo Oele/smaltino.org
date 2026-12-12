@@ -19,6 +19,8 @@
 
 ## Later
 
+- [ ] Merge the local branch `terms-stores` (agreement screen only in the store versions) when smaltino says
+      the release with that change is out.
 - [ ] `/privacy/`: bundled link previews (MSC4095), once smaltino releases them: the sender's server then sees a
       link it bundles a preview for, also in encrypted rooms. Wait for smaltino's facts.
 - [ ] An "Open in Smaltino" button beside "Open the room", once smaltino has room links (`matrix:` and
