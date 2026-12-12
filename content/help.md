@@ -11,6 +11,10 @@ lede = "Questions in the Matrix room, problems on GitHub."
 
 Join [#smaltino:cluephone.org](https://matrix.to/#/#smaltino:cluephone.org) on Matrix for questions and ideas.
 
+## Report a person, a message or a room
+
+Use *Report* in the app; the report goes to the moderators of your Matrix server. How, and the rules everyone agrees to, are in the [community rules](@/terms.md).
+
 ## Report a problem
 
 Open an issue on GitHub: [Oele/smaltino/issues](https://github.com/Oele/smaltino/issues). Say which app (web, Android or iOS) and which version, what you did, what you expected and what happened.

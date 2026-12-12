@@ -41,6 +41,7 @@ links = [
   { name = "Features", url = "/features/" },
   { name = "Download", url = "/download/" },
   { name = "Privacy", url = "/privacy/" },
+  { name = "Community rules", url = "/terms/" },
   { name = "Help", url = "/help/" },
 ]
 
