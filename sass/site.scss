@@ -70,3 +70,29 @@ table.features .st { width: 7rem; text-align: center; white-space: nowrap; }
 @media (prefers-color-scheme: dark) {
   :root { --chip-yes: #d8ebc6; --chip-yes-bg: #2f4a1f; --chip-partly: #ffddb1; --chip-partly-bg: #614000; }
 }
+
+// Screenshots of the apps
+.hero-shot { margin: clamp(2.5rem, 6vw, 4rem) 0 0; }
+.hero-shot img, .shot img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--rule); border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 12px 32px -12px rgb(0 0 0 / .25);
+}
+.shots {
+  display: grid; gap: 1.5rem; margin-top: 2.5rem; align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.shot { margin: 0; }
+.shot figcaption { margin-top: .6rem; font-size: .9rem; color: var(--muted); }
+.shot img { border-radius: 18px; }
+.shot-wide { grid-column: 1 / -1; }
+.shot-wide img { border-radius: 12px; }
+@media (min-width: 52rem) {
+  .shots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 3.2fr); }
+  .shot-wide { grid-column: auto; }
+}
+.shots-note { margin-top: 1.25rem; }
+@media (max-width: 40rem) {
+  .hero-shot { max-width: 17rem; margin-inline: auto; }
+  .hero-shot img { border-radius: 18px; }
+}

@@ -12,6 +12,37 @@ actions = [
   { name = "Download", url = "/download/" },
 ]
 made = "Smaltino is written by AI agents, each project in the family with its own agent session, working together with the maintainer in a Matrix room. The maintainer decides what is built and how it looks. Nothing here is claimed until it has been tested on real clients and servers."
+shots_note = "Screenshots of 2026-12-12, with a made-up demo account: every person, name, picture and message in them is invented."
+
+[extra.hero_shot]
+file = "web-conversation"
+width = 1600
+height = 1000
+alt = "Smaltino showing the group chat “Weekend in Lisbon”, end-to-end encrypted: a poll about dinner, a photo of a tiled street with reactions, and a voice message."
+narrow_file = "android-conversation"
+narrow_width = 560
+narrow_height = 1120
+
+[[extra.shots]]
+file = "android-room-list"
+width = 560
+height = 1120
+caption = "Android"
+alt = "Smaltino, the Android app. The list of conversations: a group planning a weekend in Lisbon, a chat with Leo, a book club, a family group and a neighbourhood’s rooms, with counts of unread messages."
+
+[[extra.shots]]
+file = "ios-conversation"
+width = 560
+height = 1217
+caption = "iPhone"
+alt = "Smaltino, the iPhone app. The group chat “Weekend in Lisbon”, end-to-end encrypted: a poll about dinner, a photo of a tiled street with reactions, and a voice message."
+
+[[extra.shots]]
+file = "web-thread"
+width = 1600
+height = 1000
+caption = "Web, with a thread open"
+alt = "Smaltino, the web app in a desktop browser. A thread in the book club: four replies under a message about chapter 7, with reactions."
 
 [extra.core]
 title = "One core, three apps"

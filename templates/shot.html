@@ -1,0 +1,4 @@
+<picture>
+  <source srcset="{{ get_url(path="images/shots/" ~ shot.file ~ "-dark.webp") }}" media="(prefers-color-scheme: dark)">
+  <img src="{{ get_url(path="images/shots/" ~ shot.file ~ "-light.webp") }}" width="{{ shot.width }}" height="{{ shot.height }}" alt="{{ shot.alt }}"{% if lazy %} loading="lazy"{% endif %}>
+</picture>

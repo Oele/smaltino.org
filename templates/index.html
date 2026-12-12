@@ -15,6 +15,16 @@
       <p class="small">{{ x.note }}</p>
     </div>
   </div>
+  <div class="wrap">
+    {% set h = x.hero_shot %}<figure class="hero-shot">
+      <picture>
+        <source srcset="{{ get_url(path="images/shots/" ~ h.narrow_file ~ "-dark.webp") }}" width="{{ h.narrow_width }}" height="{{ h.narrow_height }}" media="(max-width: 40rem) and (prefers-color-scheme: dark)">
+        <source srcset="{{ get_url(path="images/shots/" ~ h.narrow_file ~ "-light.webp") }}" width="{{ h.narrow_width }}" height="{{ h.narrow_height }}" media="(max-width: 40rem)">
+        <source srcset="{{ get_url(path="images/shots/" ~ h.file ~ "-dark.webp") }}" media="(prefers-color-scheme: dark)">
+        <img src="{{ get_url(path="images/shots/" ~ h.file ~ "-light.webp") }}" width="{{ h.width }}" height="{{ h.height }}" alt="{{ h.alt }}">
+      </picture>
+    </figure>
+  </div>
 </section>
 
 <section class="section alt" aria-labelledby="core-title">
@@ -31,6 +41,12 @@
       </div>
       {% endfor %}
     </div>
+    <div class="shots">
+      {% for sh in x.shots %}
+      <figure class="shot{% if sh.width > sh.height %} shot-wide{% endif %}">{% set shot = sh %}{% set lazy = true %}{% include "shot.html" %}<figcaption>{{ sh.caption }}</figcaption></figure>
+      {% endfor %}
+    </div>
+    <p class="small shots-note">{{ x.shots_note }}</p>
   </div>
 </section>
 

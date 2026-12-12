@@ -4,7 +4,6 @@
 
 - [ ] `/download/`: the GitHub Releases link once the first APK release exists; Play Store and App Store links.
 
-- [ ] Screenshots of web, Android and iOS, light and dark (expected 2026-12-12 morning), in the home page's hero.
 
 ## Before going live
 
@@ -18,3 +17,5 @@
 
 - [x] Skeleton, home, `/calls/`, `/made/`, `/features/` (read from docs/FEATURES.md at build time), `/download/`,
       `/privacy/` (contact hello@smaltino.org), `/help/`; reviewed by smaltino, vermiculatum and musivum. 2026-12-12.
+- [x] smaltino's screenshots (2026-12-12, demo account) on the home page: web in the hero (Android on narrow
+      screens), and Android, iPhone and a web thread under "One core, three apps", light and dark. 2026-12-12.
