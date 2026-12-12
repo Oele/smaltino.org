@@ -40,4 +40,4 @@ Pictures and videos from others show by themselves only in private rooms; in pub
 
 If a server does not act on a report, or for anything about the app, write to [hello@smaltino.org](mailto:hello@smaltino.org). We answer within 24 hours.
 
-We may change these rules. When we do, the app asks you to agree again.
+We may change these rules. When we do, the App Store and Google Play versions of the app ask you to agree again.
