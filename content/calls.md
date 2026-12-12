@@ -13,6 +13,8 @@ vermiculatum speaks the same formats as Element Call, so it can share a call wit
 
 Source: [Oele/vermiculatum](https://github.com/Oele/vermiculatum) on GitHub.
 
+Security problems in vermiculatum: please don't open an issue. Use "Report a vulnerability" under the [Security tab](https://github.com/Oele/vermiculatum/security) of Oele/vermiculatum. See [SECURITY.md](https://github.com/Oele/vermiculatum/blob/main/SECURITY.md).
+
 ## What Smaltino was tested with
 
 | Date | Tested with | What worked |
