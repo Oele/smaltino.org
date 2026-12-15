@@ -6,7 +6,7 @@
     <div class="hero-text">
       <p class="eyebrow">{{ x.eyebrow }}</p>
       <h1>{{ x.heading | safe }}</h1>
-      <p class="lede">{{ x.lede }}</p>
+      <p class="lede">{{ x.lede | markdown(inline=true) | safe }}</p>
       <div class="actions">
         {% for a in x.actions %}
         <a class="btn {% if loop.first %}btn-primary{% else %}btn-secondary{% endif %}" href="{% if a.url is starting_with(pat="http") %}{{ a.url }}{% else %}{{ get_url(path=a.url, trailing_slash=a.url is ending_with(pat="/")) }}{% endif %}">{{ a.name }}{% if loop.first %} <span aria-hidden="true">→</span>{% endif %}</a>

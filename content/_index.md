@@ -5,7 +5,7 @@ description = "Smaltino is an open-source chat app for Matrix, for the web, Andr
 [extra]
 eyebrow = "Open-source chat for Matrix · Web, Android, iOS"
 heading = "Your conversations on <em>Matrix.</em>"
-lede = "Smaltino is an open-source chat app for Matrix, the open network for secure, decentralised messaging. Sign in with your Matrix account on any homeserver, on the web, on Android and on iOS."
+lede = "Smaltino is an open-source chat app for [Matrix](https://matrix.org/), the open network for secure, decentralised messaging. Sign in with your Matrix account on any homeserver, on the web, on Android and on iOS."
 note = "In active development. The web app is live; the Android and iOS apps are in testing, on their way to Google Play and the App Store."
 actions = [
   { name = "Open the web app", url = "https://chat.cluephone.org/" },
