@@ -94,7 +94,11 @@
     <div class="card">
       <h3>Talk with us</h3>
       <p>Questions, ideas and problems: join <strong>{{ config.extra.room }}</strong> on Matrix, or open an issue on GitHub.</p>
-      <p><a href="{{ config.extra.room_url }}">Open the room</a> · <a href="https://github.com/Oele/smaltino/issues">Issues</a></p>
+      <p class="actions">
+        <a href="{{ config.extra.room_url }}">Open the room</a>
+        <a href="https://links.smaltino.org/#/{{ config.extra.room | replace(from="#", to="%23") }}">Open in Smaltino</a>
+        <a href="https://github.com/Oele/smaltino/issues">Issues</a>
+      </p>
     </div>
   </div>
 </section>
