@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 12 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026.*
+*Last changed 18 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026.*
 
 ## Your homeserver
 
@@ -16,6 +16,12 @@ Smaltino is a client for Matrix. Your homeserver, the server your Matrix account
 New rooms and all direct chats are end-to-end encrypted, so the server cannot read the messages in them. Encryption can be switched off when you create a room, and cannot be switched off later. In rooms without encryption the server can read the messages. In every room, the server sees the room's name, who is in it, and when messages are sent. Private read receipts and hiding your presence are options in the settings.
 
 The web app fills in cluephone.org as the homeserver, a server run by the Smaltino project; you can change it. The Android and iOS apps fill in nothing.
+
+## Photos, video and sound you send
+
+Before a photo, GIF, sticker, video, sound file or voice message leaves your device, Smaltino removes the details stored inside the file: the camera, the place, the time and the author. That includes what you paste, take with the camera or share from another app, GIFs from the GIF search, thumbnails and reduced pictures. It cannot be switched off; with "Send pictures smaller" off, a photo goes at full size, still without those details. The picture and sound themselves are not re-encoded. Documents such as PDFs, and TIFF files, are sent unchanged.
+
+Videos recorded on an iPhone can also carry a separate track with location data; for now, that track stays in. Forwarding a message reuses the file already on the server, so media someone sent with another app reach the room as that person sent them.
 
 ## Calls
 
