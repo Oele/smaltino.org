@@ -21,7 +21,7 @@ The web app fills in cluephone.org as the homeserver, a server run by the Smalti
 
 Before a photo, GIF, sticker, video, sound file or voice message leaves your device, Smaltino removes the details stored inside the file: the camera, the place, the time and the author. That includes what you paste, take with the camera or share from another app, GIFs from the GIF search, thumbnails and reduced pictures. It cannot be switched off; with "Send pictures smaller" off, a photo goes at full size, still without those details. The picture and sound themselves are not re-encoded. Documents such as PDFs, and TIFF files, are sent unchanged.
 
-Videos recorded on an iPhone can also carry a separate track with location data; for now, that track stays in. Forwarding a message reuses the file already on the server, so media someone sent with another app reach the room as that person sent them.
+Separate location tracks in videos, such as those an iPhone or an action camera records, are emptied as well. On an iPhone video this also drops extras such as the focus data of Cinematic mode. Forwarding a message reuses the file already on the server, so media someone sent with another app reach the room as that person sent them.
 
 ## Calls
 
