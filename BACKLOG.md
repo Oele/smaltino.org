@@ -16,13 +16,6 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Status — Wacht, 2026-12-17. Smaltino needs to confirm the release and how links are shared.
   - Next — Verify when the sender's server sees the link in encrypted rooms, then update and check the privacy notice.
 
-## Tracked by Smaltino
-
-`smaltino:kamerlinks` covers the “Open in Smaltino” buttons beside “Open the room” on both sites.
-Both buttons passed local tests and wait on the local branch `room-links`. Smaltino verifies that links via `links.smaltino.org` open the
-correct room from another app on Android and iOS. Once confirmed on the released apps, Emblema
-publishes the buttons and checks both live homepages.
-
 ## Tracked on asaroton.org
 
 Rebuilding both sites on upstream changes is tracked as `emblema:rebuilds` in [Asaroton's backlog](https://github.com/Oele/asaroton.org/blob/main/BACKLOG.md).
@@ -40,3 +33,5 @@ Rebuilding both sites on upstream changes is tracked as `emblema:rebuilds` in [A
 - [x] `/terms/` (Community rules), live with smaltino's store release (`b1e4553`). 2026-12-12.
 - [x] `emblema:terms` — `/terms/` says only the App Store and Google Play versions ask again when the rules
       change (the maintainer's choice; live on web and Android download 1778). 2026-12-18.
+- [x] `smaltino:kamerlinks` (Smaltino's entry): "Open in Smaltino" beside "Open the room" on the home page, via
+      links.smaltino.org. Smaltino confirmed Android 1796; checked live at 320 and 1280 px. 2026-12-18.
