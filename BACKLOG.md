@@ -11,10 +11,10 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Source — Smaltino's GitHub Releases, Google Play and App Store listings.
   - Status — Wacht, 2026-12-17. The website needs confirmed public links.
   - Next — Verify and add each link when the corresponding APK or store listing becomes public.
-- [ ] `emblema:privacy-media-metadata` — Say on `/privacy/` that Smaltino strips camera, place, time and author data from shared media.
-  - Source — Smaltino's announcement of 2026-12-18 (ready for the next release, all three apps).
-  - Status — Wacht, 2026-12-18. Needs the release and answers on files, thumbnails, forwarding and an off switch.
-  - Next — When Smaltino confirms the release, add a short paragraph to `/privacy/` and check it live.
+- [ ] `emblema:privacy-media-metadata` — `/privacy/` says Smaltino strips camera, place, time and author from sent media.
+  - Source — Smaltino 1814 (2026-12-18), live on web, Android and TestFlight.
+  - Status — Wacht, 2026-12-18. Live, with the iPhone video location track named as the exception.
+  - Next — When Smaltino says that track is stripped too, remove the exception sentence and check it live.
 - [ ] `emblema:privacy-previews` — Explain bundled link previews on `/privacy/`.
   - Source — Smaltino's planned support for MSC4095.
   - Status — Wacht, 2026-12-17. Smaltino needs to confirm the release and how links are shared.
