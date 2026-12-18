@@ -4,10 +4,10 @@ description = "Smaltino's voice and video calls run on Vermiculatum, a Rust libr
 
 [extra]
 eyebrow = "Voice and video calls"
-lede = "End-to-end encrypted calls with MatrixRTC, the proposed Matrix standard for voice and video."
+lede = "End-to-end encrypted calls with MatrixRTC, part of the Matrix specification since version 1.20."
 +++
 
-Calls in Smaltino are handled by **Vermiculatum**, a Rust library for MatrixRTC, the proposed Matrix standard for voice and video calls (MSC4143 and related proposals). Vermiculatum does the Matrix side of a call: it announces who is in the call and keeps that announcement alive, lets the room know a call has started so other apps ring, and hands out the keys that encrypt the audio and video end to end. The media itself travels through the LiveKit SFU of the homeserver.
+Calls in Smaltino are handled by **Vermiculatum**, a Rust library for MatrixRTC, which Matrix uses for voice and video calls. MatrixRTC grew out of MSC4143 and related proposals and has been part of the [Matrix specification](https://spec.matrix.org/v1.20/) since version 1.20, of 17 December 2026. Vermiculatum does the Matrix side of a call: it announces who is in the call and keeps that announcement alive, lets the room know a call has started so other apps ring, and hands out the keys that encrypt the audio and video end to end. The media itself travels through the LiveKit SFU of the homeserver.
 
 Vermiculatum speaks the same formats as Element Call, so it can share a call with Element Web and Element X. It is a separate project under the MIT or Apache-2.0 licence, so other Matrix apps can use it too. It is written from the public Matrix proposals and the Apache-2.0 matrix-js-sdk, not from any AGPL implementation.
 
