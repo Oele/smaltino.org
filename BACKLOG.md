@@ -1,9 +1,31 @@
 # Backlog
 
-## Waiting for facts (from the smaltino agent)
+## Open
 
-- [ ] `/download/`: the GitHub Releases link once the first APK release exists; Play Store and App Store links.
+Emblema owns the entries below. Count each subject once, under the responsible project.
+Use `Open` (accepted), `Bezig` (in progress), `Wacht` (waiting), `Controleren` (to verify)
+or `Afgerond` (closed). Update the date, next step and shared index when an entry changes.
+Record what is blocking a waiting item. On closure, record the verification result or reason.
 
+- [ ] `emblema:downloads` — Add public download links to `/download/`.
+  - Source — Smaltino's GitHub Releases, Google Play and App Store listings.
+  - Status — Wacht, 2026-12-17. The website needs confirmed public links.
+  - Next — Verify and add each link when the corresponding APK or store listing becomes public.
+- [ ] `emblema:privacy-previews` — Explain bundled link previews on `/privacy/`.
+  - Source — Smaltino's planned support for MSC4095.
+  - Status — Wacht, 2026-12-17. Smaltino needs to confirm the release and how links are shared.
+  - Next — Verify when the sender's server sees the link in encrypted rooms, then update and check the privacy notice.
+
+## Tracked by Smaltino
+
+`smaltino:kamerlinks` covers the “Open in Smaltino” buttons beside “Open the room” on both sites.
+Both buttons passed local tests and wait on the local branch `room-links`. Smaltino verifies that links via `links.smaltino.org` open the
+correct room from another app on Android and iOS. Once confirmed on the released apps, Emblema
+publishes the buttons and checks both live homepages.
+
+## Tracked on asaroton.org
+
+Rebuilding both sites on upstream changes is tracked as `emblema:rebuilds` in [Asaroton's backlog](https://github.com/Oele/asaroton.org/blob/main/BACKLOG.md).
 
 ## Done
 
@@ -16,14 +38,5 @@
       `/` answers 200 with `id="inloggen"`; links.smaltino.org stays on the maintainer's own server.
 - [x] The repository's website field points to the site (the maintainer's yes). 2026-12-12.
 - [x] `/terms/` (Community rules), live with smaltino's store release (`b1e4553`). 2026-12-12.
-
-## Later
-
-- [ ] Merge the local branch `terms-stores` (agreement screen only in the store versions) when smaltino says
-      the release with that change is out.
-- [ ] `/privacy/`: bundled link previews (MSC4095), once smaltino releases them: the sender's server then sees a
-      link it bundles a preview for, also in encrypted rooms. Wait for smaltino's facts.
-- [ ] An "Open in Smaltino" button beside "Open the room", once smaltino has room links (`matrix:` and
-      links.smaltino.org); smaltino will say when. matrix.to does not list Smaltino.
-- [ ] A repository_dispatch token so the product repos can trigger a rebuild (the maintainer's call); until then
-      the daily scheduled build picks up their changes.
+- [x] `emblema:terms` — `/terms/` says only the App Store and Google Play versions ask again when the rules
+      change (the maintainer's choice; live on web and Android download 1778). 2026-12-18.
