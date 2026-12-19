@@ -7,11 +7,13 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 18 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026.*
+*Last changed 19 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, and the settings kept with your account on 19 December 2026.*
 
 ## Your homeserver
 
 Smaltino is a client for Matrix. Your homeserver, the server your Matrix account is on, receives what any Matrix app sends it: your account and profile, your rooms, messages, pictures and files, reactions, read receipts, typing notifications, presence, your devices and their push settings, and the places you send.
+
+Some settings are kept with your account, so that your other devices follow them. Your homeserver stores them and can read them: which pictures and videos from others are shown without a tap, whether others see your read receipts, that you are online and that you are typing, the people you ignore, your notification settings, rooms you marked as favourite, low priority or unread, your recently used emoji, the sticker and emoji packs you use everywhere, whether the room directory shows rooms for adults, and, in the App Store and Google Play versions, that you agreed to the community rules.
 
 New rooms and all direct chats are end-to-end encrypted, so the server cannot read the messages in them. Encryption can be switched off when you create a room, and cannot be switched off later. In rooms without encryption the server can read the messages. In every room, the server sees the room's name, who is in it, and when messages are sent. Private read receipts and hiding your presence are options in the settings.
 
