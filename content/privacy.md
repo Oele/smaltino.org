@@ -13,7 +13,19 @@ lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. Bu
 
 Smaltino is a client for Matrix. Your homeserver, the server your Matrix account is on, receives what any Matrix app sends it: your account and profile, your rooms, messages, pictures and files, reactions, read receipts, typing notifications, presence, your devices and their push settings, and the places you send.
 
-Some settings are kept with your account, so that your other devices follow them. Your homeserver stores them and can read them: which pictures and videos from others are shown without a tap, whether others see your read receipts, that you are online and that you are typing, the people you ignore, your notification settings, rooms you marked as favourite, low priority or unread, your recently used emoji, the sticker and emoji packs you use everywhere, whether the room directory shows rooms for adults, and, in the App Store and Google Play versions, that you agreed to the community rules.
+Some settings are kept with your account, so that your other devices follow them. Your homeserver stores them and can read them:
+
+- your colour scheme and accent colour (light, dark or black is chosen per device);
+- which pictures and videos from others are shown without a tap, and whether pictures in invitations are shown;
+- whether others see your read receipts, that you are online and that you are typing;
+- how far you have read in each room, and the rooms you marked as favourite, low priority or unread;
+- which rooms are direct chats, and with whom;
+- the people you ignore, and your notification settings;
+- your recently used emoji, and the sticker and emoji packs you use everywhere;
+- whether the room directory shows rooms for adults;
+- in the App Store and Google Play versions, that you agreed to the community rules.
+
+Your encryption keys are kept with your account too, but encrypted: see [Encryption keys](#encryption-keys). Your profile, with your name, your picture and a status if you set one, is not private: others can see it.
 
 New rooms and all direct chats are end-to-end encrypted, so the server cannot read the messages in them. Encryption can be switched off when you create a room, and cannot be switched off later. In rooms without encryption the server can read the messages. In every room, the server sees the room's name, who is in it, and when messages are sent. Private read receipts and hiding your presence are options in the settings.
 
@@ -31,7 +43,7 @@ Sound, video and screen sharing go through the media server (SFU) your homeserve
 
 ## Encryption keys
 
-Smaltino sets up cross-signing and a backup of your encryption keys on the server for you. The backup is protected by a recovery key that only you hold.
+Smaltino sets up cross-signing and a backup of your encryption keys on the server for you. The backup is protected by a recovery key that only you hold. The backup and the secret storage that keeps the cross-signing keys are encrypted with it: the server sees that they are there, not what is in them.
 
 ## Push notifications
 

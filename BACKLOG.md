@@ -15,12 +15,6 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Source — Smaltino's planned support for MSC4095.
   - Status — Wacht, 2026-12-17. Smaltino needs to confirm the release and how links are shared.
   - Next — Verify when the sender's server sees the link in encrypted rooms, then update and check the privacy notice.
-- [ ] `emblema:privacy-account-settings` — Settings kept with your account on `/privacy/`.
-  - Source — Smaltino 1924–1948 keep the choice of showing others' pictures with the account (MSC4278); the app
-    already kept other settings there.
-  - Status — Controleren, 2026-12-19. A paragraph under "Your homeserver" lists them, from smaltino-core's
-    source at `d121c6e`; live in `f9e1402`.
-  - Next — Smaltino checks the list; correct it if needed, then close.
 
 ## Tracked on asaroton.org
 
@@ -43,3 +37,6 @@ Rebuilding both sites on upstream changes is tracked as `emblema:rebuilds` in [A
       links.smaltino.org. Smaltino confirmed Android 1796; checked live at 320 and 1280 px. 2026-12-18.
 - [x] `emblema:privacy-media-metadata` — `/privacy/` says Smaltino strips camera, place, time and author from sent
       media, including the location tracks of iPhone and action-camera videos (Smaltino 1820). 2026-12-18.
+- [x] `emblema:privacy-account-settings` — `/privacy/` lists the settings kept with your account, which the
+      homeserver can read (from smaltino-core `d121c6e`, list checked and completed by smaltino: theme, read markers,
+      direct chats, invite pictures; keys encrypted; the profile status visible to others). 2026-12-19.
