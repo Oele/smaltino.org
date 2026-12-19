@@ -16,11 +16,11 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Status — Wacht, 2026-12-17. Smaltino needs to confirm the release and how links are shared.
   - Next — Verify when the sender's server sees the link in encrypted rooms, then update and check the privacy notice.
 - [ ] `emblema:privacy-account-settings` — Settings kept with your account on `/privacy/`.
-  - Source — Smaltino will keep the choice of showing others' pictures with the account (MSC4278,
-    `m.media_preview_config`), so it reaches the user's other devices.
-  - Status — Wacht, 2026-12-19. Smaltino is building it.
-  - Next — Once released, confirm with Smaltino which settings it keeps on the server, then add them to the list
-    under "Your homeserver".
+  - Source — Smaltino 1924–1948 keep the choice of showing others' pictures with the account (MSC4278); the app
+    already kept other settings there.
+  - Status — Controleren, 2026-12-19. A paragraph under "Your homeserver" lists them, from smaltino-core's
+    source at `d121c6e`; live in `f9e1402`.
+  - Next — Smaltino checks the list; correct it if needed, then close.
 
 ## Tracked on asaroton.org
 
