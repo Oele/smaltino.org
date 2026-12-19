@@ -15,6 +15,12 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Source — Smaltino's planned support for MSC4095.
   - Status — Wacht, 2026-12-17. Smaltino needs to confirm the release and how links are shared.
   - Next — Verify when the sender's server sees the link in encrypted rooms, then update and check the privacy notice.
+- [ ] `emblema:privacy-account-settings` — Settings kept with your account on `/privacy/`.
+  - Source — Smaltino will keep the choice of showing others' pictures with the account (MSC4278,
+    `m.media_preview_config`), so it reaches the user's other devices.
+  - Status — Wacht, 2026-12-19. Smaltino is building it.
+  - Next — Once released, confirm with Smaltino which settings it keeps on the server, then add them to the list
+    under "Your homeserver".
 
 ## Tracked on asaroton.org
 
