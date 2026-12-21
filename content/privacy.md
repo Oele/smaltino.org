@@ -27,7 +27,7 @@ Some settings are kept with your account, so that your other devices follow them
 
 Your encryption keys are kept with your account too, but encrypted: see [Encryption keys](#encryption-keys). Your profile, with your name, your picture and a status if you set one, is not private: others can see it.
 
-Each device you sign in with gets a name on your homeserver: "Smaltino on" and the phone's model on Android (for example "Smaltino on Pixel 8"), "Smaltino on iPhone" or "Smaltino on iPad" on iOS, and "Smaltino web" in a browser. If you sign in on your server's own page, the server chooses the name. Other people can often see these names.
+Each device you sign in with gets a name on your homeserver: "Smaltino on" and the device's model on Android (for example "Smaltino on Pixel 8"), "Smaltino on iPhone" or "Smaltino on iPad" on iOS, and "Smaltino web" in a browser. If you sign in on your server's own page, the server chooses the name. Other people can often see these names.
 
 What you search for in rooms without encryption goes to your homeserver. Encrypted rooms are searched on your device, in the messages it has stored. When you look for people or for public rooms, what you type goes to your homeserver too, and on to another server if you name one.
 
@@ -53,13 +53,13 @@ Smaltino sets up cross-signing and a backup of your encryption keys on the serve
 
 **Android (Firebase Cloud Messaging) and iOS (Apple Push Notification service).** Your homeserver sends only the event ID, the room ID and your unread count, through Smaltino's push gateway, to Google or Apple. The app then fetches the message itself and decrypts it on the device. Google and Apple see no sender and no text. On iOS the notification carries a random tag for the account, never your Matrix ID.
 
-**Android without Google.** With UnifiedPush, the distributor you choose (its server, or UnifiedPush's public Matrix gateway) sees the event ID and room ID. With "Stay connected" the app keeps its own connection to your homeserver. On a phone without Google Play services there is then no push at all; on a phone with them, notifications still also go through Firebase Cloud Messaging.
+**Android without Google.** With UnifiedPush, the distributor you choose (its server, or UnifiedPush's public Matrix gateway) sees the event ID and room ID. With "Stay connected" the app keeps its own connection to your homeserver. On a device without Google Play services there is then no push at all; on one with them, notifications still also go through Firebase Cloud Messaging.
 
 **Web.** The push gateway receives the room's name and the sender's name and passes them on, encrypted for your browser alone (RFC 8291), to your browser's push service (Google, Mozilla, Apple or Microsoft, depending on the browser). That push service sees only encrypted data. If notifications are on in that browser, the web app fetches the gateway's public key each time it starts; the gateway then sees your IP address and your browser's user agent.
 
 **Test notification.** "Send a test notification" in the settings goes from your device straight to the push gateway, which then sees your IP address and the app's or browser's user agent.
 
-**Turning notifications off.** If you turn notifications off in the Android or iOS app, or take back the app's permission in your phone's settings, the app tells your homeserver to forget how to reach this device: at once, or after a change in the phone's settings, by the next time you open the app.
+**Turning notifications off.** If you turn notifications off in the Android or iOS app, or take back the app's permission in your device's settings, the app tells your homeserver to forget how to reach this device: at once, or after a change in the device's settings, by the next time you open the app. With UnifiedPush on Android, only the registration with Google is withdrawn: your homeserver keeps your distributor's address.
 
 The push gateway stores no notifications, and logs no message content, room IDs or event IDs.
 
@@ -101,7 +101,7 @@ In any of the apps, under your account's settings, after your password: Smaltino
 
 ## What Smaltino does not do
 
-No analytics, no crash reporting, no telemetry, no ads and no tracking. The only Google library in the Android app is Firebase Cloud Messaging, for notifications. It starts, and asks Google for a push token, only while notifications are on and you have not chosen UnifiedPush; when you turn notifications off, your homeserver and Google are told to forget the token. With the token comes a Firebase installation ID, which identifies the installation, not you or the phone. Firebase also sends Google the app's version and, never linked to an ID, the device's model, brand and Android version, the app store that installed the app, and which Firebase libraries it uses. The iOS app's privacy manifests declare no tracking.
+No analytics, no crash reporting, no telemetry, no ads and no tracking. The only Google library in the Android app is Firebase Cloud Messaging, for notifications. It starts, and asks Google for a push token, only while notifications are on and you have not chosen UnifiedPush; when you turn notifications off, your homeserver and Google are told to forget the token. With the token comes a Firebase installation ID, which identifies the installation, not you or the device. Firebase also sends Google the app's version and, never linked to an ID, the device's model, brand and Android version, the app store that installed the app, and which Firebase libraries it uses. The iOS app's privacy manifests declare no tracking.
 
 ## Signing in on Android and iOS
 
