@@ -18,7 +18,7 @@ Record what is blocking a waiting item. On closure, record the verification resu
 - [ ] `emblema:privacy-play` — Make `/privacy/` meet Google Play's privacy-policy requirements.
   - Source — Smaltino's Play Console preparation (2026-12-21) lists what the page lacks.
   - Status — Wacht, 2026-12-21. Live in `0f1d6a0`: the title "Privacy policy", searches, email addresses, device names, the test notification, the gateway key only with notifications on, map settings in both Android versions, Firebase (source and Firebase's own disclosure) and connections. The homeserver's own retention stays out (the maintainer, 2026-12-21).
-  - Next — Waiting for the maintainer: how long the push gateway and the update server keep their logs (nginx log rotation and a journald limit), then add the GDPR section he approved for those services (draft ready); and the minimum age. Done in `72329e0`: Firebase only with notifications on (Android 2057, `abc925c`), and the web app suggests a server only where its host sets one (`b6dfeb0`).
+  - Next — Waiting for the maintainer: how long the push gateway and the update server keep their logs (nginx log rotation and a journald limit), then add the GDPR section he approved for those services (draft ready); and the minimum age. Done in `72329e0`: Firebase only with notifications on (Android 2057, `abc925c`), and the web app suggests a server only where its host sets one (`b6dfeb0`). Also live: which apps read the device's photos (`9d70cb9`, Smaltino `9d3fd13`), and notifications turned off in the app or the phone's settings take the device off the homeserver (`8cb812d`, Smaltino `62ca7fe`).
 
 ## Tracked on asaroton.org
 
