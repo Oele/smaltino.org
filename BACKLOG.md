@@ -17,8 +17,8 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Next — Verify when the sender's server sees the link in encrypted rooms, then update and check the privacy notice.
 - [ ] `emblema:privacy-play` — Make `/privacy/` meet Google Play's privacy-policy requirements.
   - Source — Smaltino's Play Console preparation (2026-12-21) lists what the page lacks.
-  - Status — Bezig, 2026-12-21.
-  - Next — Verify the factual points in the source (title, searches, email addresses and device name, Firebase, the Play build's map file, transport security) and add them. Retention, deletion without the app, a GDPR section and the minimum age wait for the maintainer.
+  - Status — Wacht, 2026-12-21. Live in `0f1d6a0`: the title "Privacy policy", searches, email addresses, device names, the test notification, the gateway key only with notifications on, map settings in both Android versions, Firebase (source and Firebase's own disclosure) and connections. The homeserver's own retention stays out (the maintainer, 2026-12-21).
+  - Next — Waiting for the maintainer: how long the push gateway and the update server keep logs, a short GDPR section for those two services, the minimum age, and whether to drop "a server run by the Smaltino project". Update the Firebase lines when Smaltino starts Firebase only with notifications on.
 
 ## Tracked on asaroton.org
 
