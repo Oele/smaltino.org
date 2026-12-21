@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 21 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, and searches, device names, notifications, maps, Firebase and connections on 21 December 2026.*
+*Last changed 21 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, and searches, device names, notifications, maps, Firebase, connections and access to your photos on 21 December 2026.*
 
 ## Your homeserver
 
@@ -82,6 +82,8 @@ The Android app installed outside Google Play asks Smaltino's update server for 
 ## On your device
 
 The Android and iOS apps keep each account's data encrypted with a random key held in the Android Keystore or the iOS Keychain (on Android, for sign-ins since 19 November 2026 and where the Keystore works). The web app's data in your browser is not encrypted by the app; your browser's own protection applies.
+
+To show your recent photos in the attachment panel, and to offer a photo you have just taken, the Android app from the website and the iOS app read the photos on your device, if you allow it. The Android app from Google Play does not read your photos; it uses Android's photo picker. A photo leaves your device only when you send it.
 
 ## Connections
 
