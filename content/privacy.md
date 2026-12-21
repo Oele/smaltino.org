@@ -59,6 +59,8 @@ Smaltino sets up cross-signing and a backup of your encryption keys on the serve
 
 **Test notification.** "Send a test notification" in the settings goes from your device straight to the push gateway, which then sees your IP address and the app's or browser's user agent.
 
+**Turning notifications off.** If you turn notifications off in the Android or iOS app, or take back the app's permission in your phone's settings, the app tells your homeserver to forget how to reach this device: at once, or after a change in the phone's settings, by the next time you open the app.
+
 The push gateway stores no notifications, and logs no message content, room IDs or event IDs.
 
 ## GIF search
