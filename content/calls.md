@@ -35,4 +35,4 @@ All calls below were end-to-end encrypted two-way video unless said otherwise. T
 | 2026-11-13 | A web browser (WebAssembly build, headless Chromium) | The library's Matrix bridge runs in the browser |
 | 2026-12-01 | Element Call in Element Web 1.12.35 | Memberships sent as encrypted sticky events, read by devices that joined later, also across federation |
 | 2026-12-08 | Element Web 1.12.35 | Rings for Vermiculatum's call notification |
-| 2026-12-09 to 2026-12-20 | Asaroton with built-in calls (Musivum), last on LiveKit v1.14.1 | Two Vermiculatum clients: encrypted video with simulcast and key rotation |
+| 2026-12-09 to 2026-12-21 | Asaroton with built-in calls (Musivum), last on LiveKit v1.14.1 | Two Vermiculatum clients: encrypted video with simulcast and key rotation |
