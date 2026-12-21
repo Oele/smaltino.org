@@ -33,7 +33,7 @@ What you search for in rooms without encryption goes to your homeserver. Encrypt
 
 New rooms and all direct chats are end-to-end encrypted, so the server cannot read the messages in them. Encryption can be switched off when you create a room, and cannot be switched off later. In rooms without encryption the server can read the messages. In every room, the server sees the room's name, who is in it, and when messages are sent. Private read receipts and hiding your presence are options in the settings.
 
-The web app fills in cluephone.org as the homeserver, a server run by the Smaltino project; you can change it. The Android and iOS apps fill in nothing.
+The apps fill in no homeserver themselves. Whoever hosts a copy of the web app can have it suggest one; the copy at chat.cluephone.org suggests cluephone.org. You can always change it.
 
 ## Photos, video and sound you send
 
@@ -97,7 +97,7 @@ In any of the apps, under your account's settings, after your password: Smaltino
 
 ## What Smaltino does not do
 
-No analytics, no crash reporting, no telemetry, no ads and no tracking. The only Google library in the Android app is Firebase Cloud Messaging, for notifications. On a phone with Google Play services it starts with the app and asks Google for a push token, also when notifications are off or you use UnifiedPush. That creates a Firebase installation ID, which identifies the installation, not you or the phone. Firebase also sends Google the app's version and, never linked to an ID, the device's model, brand and Android version, the app store that installed the app, and which Firebase libraries it uses. The iOS app's privacy manifests declare no tracking.
+No analytics, no crash reporting, no telemetry, no ads and no tracking. The only Google library in the Android app is Firebase Cloud Messaging, for notifications. It starts, and asks Google for a push token, only while notifications are on and you have not chosen UnifiedPush; when you turn notifications off, your homeserver and Google are told to forget the token. With the token comes a Firebase installation ID, which identifies the installation, not you or the phone. Firebase also sends Google the app's version and, never linked to an ID, the device's model, brand and Android version, the app store that installed the app, and which Firebase libraries it uses. The iOS app's privacy manifests declare no tracking.
 
 ## Signing in on Android and iOS
 
