@@ -1,17 +1,17 @@
 +++
-title = "Privacy"
-description = "What Smaltino sends where: your homeserver, push notifications, GIF search, maps, link previews and updates."
+title = "Privacy policy"
+description = "Smaltino's privacy policy: what the apps send where, to your homeserver, for push notifications, GIF search, maps, link previews and updates."
 weight = 40
 
 [extra]
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 19 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, and the settings kept with your account on 19 December 2026.*
+*Last changed 21 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, and searches, device names, notifications, maps, Firebase and connections on 21 December 2026.*
 
 ## Your homeserver
 
-Smaltino is a client for Matrix. Your homeserver, the server your Matrix account is on, receives what any Matrix app sends it: your account and profile, your rooms, messages, pictures and files, reactions, read receipts, typing notifications, presence, your devices and their push settings, and the places you send.
+Smaltino is a client for Matrix. Your homeserver, the server your Matrix account is on, receives what any Matrix app sends it: your account and profile, the email addresses you add to your account, your rooms, messages, pictures and files, reactions, read receipts, typing notifications, presence, your devices and their push settings, and the places you send.
 
 Some settings are kept with your account, so that your other devices follow them. Your homeserver stores them and can read them:
 
@@ -26,6 +26,10 @@ Some settings are kept with your account, so that your other devices follow them
 - in the App Store and Google Play versions, that you agreed to the community rules.
 
 Your encryption keys are kept with your account too, but encrypted: see [Encryption keys](#encryption-keys). Your profile, with your name, your picture and a status if you set one, is not private: others can see it.
+
+Each device you sign in with gets a name on your homeserver: "Smaltino on" and the phone's model on Android (for example "Smaltino on Pixel 8"), "Smaltino on iPhone" or "Smaltino on iPad" on iOS, and "Smaltino web" in a browser. If you sign in on your server's own page, the server chooses the name. Other people can often see these names.
+
+What you search for in rooms without encryption goes to your homeserver. Encrypted rooms are searched on your device, in the messages it has stored. When you look for people or for public rooms, what you type goes to your homeserver too, and on to another server if you name one.
 
 New rooms and all direct chats are end-to-end encrypted, so the server cannot read the messages in them. Encryption can be switched off when you create a room, and cannot be switched off later. In rooms without encryption the server can read the messages. In every room, the server sees the room's name, who is in it, and when messages are sent. Private read receipts and hiding your presence are options in the settings.
 
@@ -49,9 +53,11 @@ Smaltino sets up cross-signing and a backup of your encryption keys on the serve
 
 **Android (Firebase Cloud Messaging) and iOS (Apple Push Notification service).** Your homeserver sends only the event ID, the room ID and your unread count, through Smaltino's push gateway, to Google or Apple. The app then fetches the message itself and decrypts it on the device. Google and Apple see no sender and no text. On iOS the notification carries a random tag for the account, never your Matrix ID.
 
-**Android without Google.** With UnifiedPush, the distributor you choose (its server, or UnifiedPush's public Matrix gateway) sees the event ID and room ID. With "Stay connected" there is no push at all: the app keeps its own connection to your homeserver.
+**Android without Google.** With UnifiedPush, the distributor you choose (its server, or UnifiedPush's public Matrix gateway) sees the event ID and room ID. With "Stay connected" the app keeps its own connection to your homeserver. On a phone without Google Play services there is then no push at all; on a phone with them, notifications still also go through Firebase Cloud Messaging.
 
-**Web.** The push gateway receives the room's name and the sender's name and passes them on, encrypted for your browser alone (RFC 8291), to your browser's push service (Google, Mozilla, Apple or Microsoft, depending on the browser). That push service sees only encrypted data. Each time the web app starts, your browser fetches the gateway's public key; the gateway then sees your IP address and your browser's user agent.
+**Web.** The push gateway receives the room's name and the sender's name and passes them on, encrypted for your browser alone (RFC 8291), to your browser's push service (Google, Mozilla, Apple or Microsoft, depending on the browser). That push service sees only encrypted data. If notifications are on in that browser, the web app fetches the gateway's public key each time it starts; the gateway then sees your IP address and your browser's user agent.
+
+**Test notification.** "Send a test notification" in the settings goes from your device straight to the push gateway, which then sees your IP address and the app's or browser's user agent.
 
 The push gateway stores no notifications, and logs no message content, room IDs or event IDs.
 
@@ -61,7 +67,7 @@ When you search for a GIF, the app asks Giphy directly: Giphy receives your sear
 
 ## Maps
 
-The web and Android apps draw maps from OpenStreetMap tiles; the tile server sees your IP address and the area you look at. The iOS app uses Apple Maps. Places received in encrypted rooms are not drawn on a map unless you switch that on.
+The web and Android apps draw maps from OpenStreetMap tiles; the tile server sees your IP address and the area you look at. Which tiles to use, they read from a small settings file the first time they show a map after starting: both Android versions, from Google Play or not, ask Smaltino's update server, and the web app asks the site it was opened from. That server sees your IP address and the app's or browser's user agent, nothing about your account. The iOS app uses Apple Maps. Places received in encrypted rooms are not drawn on a map unless you switch that on.
 
 Your own position is read only when you send a place or start sharing your live location, for 15 minutes, 1 hour or 8 hours.
 
@@ -71,11 +77,15 @@ Previews of links are fetched by your homeserver, never by your device. In encry
 
 ## Updates on Android
 
-The Android app installed outside Google Play asks Smaltino's update server for the latest version. That server sees your IP address and `smaltino/<version> (Android <release>)`: no account data, no device ID. The app also reads its map settings (which map tiles to use) from that server. In the coming weeks this moves to GitHub Releases; GitHub will then see the IP address of each check. The version from Google Play will not have this updater.
+The Android app installed outside Google Play asks Smaltino's update server for the latest version. That server sees your IP address and `smaltino/<version> (Android <release>)`: no account data, no device ID. In the coming weeks this moves to GitHub Releases; GitHub will then see the IP address of each check. The version from Google Play has no updater; it asks the update server only for the map settings (see [Maps](#maps)).
 
 ## On your device
 
 The Android and iOS apps keep each account's data encrypted with a random key held in the Android Keystore or the iOS Keychain (on Android, for sign-ins since 19 November 2026 and where the Keystore works). The web app's data in your browser is not encrypted by the app; your browser's own protection applies.
+
+## Connections
+
+Smaltino's own services, the push gateway, the update server and links.smaltino.org, are reached only over HTTPS. Your homeserver is reached over HTTPS too, unless you type an address that starts with `http://` in the Android or iOS app; the web app connects only over HTTPS. Calls are encrypted in transit (DTLS-SRTP), and end-to-end as well in encrypted rooms.
 
 ## Reading messages aloud
 
@@ -87,7 +97,7 @@ In any of the apps, under your account's settings, after your password: Smaltino
 
 ## What Smaltino does not do
 
-No analytics, no crash reporting, no telemetry, no ads and no tracking. The only Google library in the Android app is Firebase Cloud Messaging, for notifications; it creates a Firebase installation ID. The iOS app's privacy manifests declare no tracking.
+No analytics, no crash reporting, no telemetry, no ads and no tracking. The only Google library in the Android app is Firebase Cloud Messaging, for notifications. On a phone with Google Play services it starts with the app and asks Google for a push token, also when notifications are off or you use UnifiedPush. That creates a Firebase installation ID, which identifies the installation, not you or the phone. Firebase also sends Google the app's version and, never linked to an ID, the device's model, brand and Android version, the app store that installed the app, and which Firebase libraries it uses. The iOS app's privacy manifests declare no tracking.
 
 ## Signing in on Android and iOS
 

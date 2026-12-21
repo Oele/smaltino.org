@@ -40,7 +40,7 @@ links = [
   { name = "Open the web app", url = "https://chat.cluephone.org/" },
   { name = "Features", url = "/features/" },
   { name = "Download", url = "/download/" },
-  { name = "Privacy", url = "/privacy/" },
+  { name = "Privacy policy", url = "/privacy/" },
   { name = "Community rules", url = "/terms/" },
   { name = "Help", url = "/help/" },
 ]
