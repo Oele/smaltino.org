@@ -15,6 +15,10 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Source — Smaltino's planned support for MSC4095.
   - Status — Wacht, 2026-12-17. Smaltino needs to confirm the release and how links are shared.
   - Next — Verify when the sender's server sees the link in encrypted rooms, then update and check the privacy notice.
+- [ ] `emblema:privacy-play` — Make `/privacy/` meet Google Play's privacy-policy requirements.
+  - Source — Smaltino's Play Console preparation (2026-12-21) lists what the page lacks.
+  - Status — Bezig, 2026-12-21.
+  - Next — Verify the factual points in the source (title, searches, email addresses and device name, Firebase, the Play build's map file, transport security) and add them. Retention, deletion without the app, a GDPR section and the minimum age wait for the maintainer.
 
 ## Tracked on asaroton.org
 
