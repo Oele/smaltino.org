@@ -7,11 +7,13 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 22 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps, connections and access to your photos on 21 December 2026, and notifications and Firebase on 22 December 2026.*
+*Last changed 22 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps, connections and access to your photos on 21 December 2026, and notifications, Firebase and what the apps tell servers about themselves on 22 December 2026.*
 
 ## Your homeserver
 
 Smaltino is a client for Matrix. Your homeserver, the server your Matrix account is on, receives what any Matrix app sends it: your account and profile, the email addresses you add to your account, your rooms, messages, pictures and files, reactions, read receipts, typing notifications, presence, your devices and their push settings, and the places you send.
+
+With every request your homeserver also sees your IP address and which app is asking. The Android and iOS apps give their build number and the version of Android or iOS, for example "smaltino/2085 (iOS 27.2)"; the web app sends your browser's user agent.
 
 Some settings are kept with your account, so that your other devices follow them. Your homeserver stores them and can read them:
 
