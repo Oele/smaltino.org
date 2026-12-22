@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 22 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps, connections and access to your photos on 21 December 2026, and notifications, Firebase and what the apps tell servers about themselves on 22 December 2026.*
+*Last changed 22 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, and notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026.*
 
 ## Your homeserver
 
@@ -91,7 +91,7 @@ To show your recent photos in the attachment panel, and to offer a photo you hav
 
 ## Connections
 
-Smaltino's own services, the push gateway, the update server and links.smaltino.org, are reached only over HTTPS. Your homeserver is reached over HTTPS too, unless you type an address that starts with `http://` in the Android or iOS app; the web app connects only over HTTPS. Calls are encrypted in transit (DTLS-SRTP), and end-to-end as well in encrypted rooms.
+Smaltino's own services, the push gateway, the update server and links.smaltino.org, are reached only over HTTPS. Your homeserver is reached only over HTTPS too, unless it runs on your own device (`localhost`): the apps refuse a homeserver on plain `http://` anywhere else, also when the server's own settings, a redirect, a sign-in page or a QR code lead there. Calls are encrypted in transit (DTLS-SRTP), and end-to-end as well in encrypted rooms.
 
 ## Reading messages aloud
 
