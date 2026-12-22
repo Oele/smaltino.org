@@ -15,11 +15,6 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Source — Smaltino's planned support for MSC4095.
   - Status — Wacht, 2026-12-17. Smaltino needs to confirm the release and how links are shared.
   - Next — Verify when the sender's server sees the link in encrypted rooms, then update and check the privacy notice.
-- [ ] `emblema:privacy-play` — Make `/privacy/` meet Google Play's privacy-policy requirements.
-  - Source — Smaltino's Play Console preparation (2026-12-21) lists what the page lacks.
-  - Status — Wacht, 2026-12-21. Live in `0f1d6a0`: the title "Privacy policy", searches, email addresses, device names, the test notification, the gateway key only with notifications on, map settings in both Android versions, Firebase (source and Firebase's own disclosure) and connections. The homeserver's own retention stays out (the maintainer, 2026-12-21).
-  - Next — Waiting for the maintainer: the minimum age. Done 2026-12-23: the GDPR section he approved (controller, legal basis, logs kept at most 15 days, rights, the Dutch DPA); the server keeps nginx logs 14 rotations and journald `MaxRetentionSec=14day`, `MaxFileSec=1day` (set by the maintainer that day); links.smaltino.org keeps none. Done in `72329e0`: Firebase only with notifications on (Android 2057, `abc925c`), and the web app suggests a server only where its host sets one (`b6dfeb0`). Also live: which apps read the device's photos (`9d70cb9`, Smaltino `9d3fd13`), and notifications turned off in the app or the phone's settings take the device off the homeserver (`8cb812d`, Smaltino `62ca7fe`); with UnifiedPush on Android too since Android 2075 (Smaltino `36cee65`). Firebase: no contact with Google before sign-in, and the installation ID deleted with the token (Android 2080, Smaltino `511a532`); one cleanup after an update for an ID an earlier version left (Android 2098, Smaltino `c4f66ab`). The apps' user agent (build number, system version) that the homeserver sees (`crates/smaltino-core/src/http.rs`, confirmed in the production log 2026-12-22). Homeservers over HTTPS only, except on the device itself (version 2113, Smaltino `06ab684`; the maintainer agreed 2026-12-22).
-
 ## Tracked on asaroton.org
 
 Rebuilding both sites on upstream changes is tracked as `emblema:rebuilds` in [Asaroton's backlog](https://github.com/Oele/asaroton.org/blob/main/BACKLOG.md).
@@ -44,3 +39,10 @@ Rebuilding both sites on upstream changes is tracked as `emblema:rebuilds` in [A
 - [x] `emblema:privacy-account-settings` — `/privacy/` lists the settings kept with your account, which the
       homeserver can read (from smaltino-core `d121c6e`, list checked and completed by smaltino: theme, read markers,
       direct chats, invite pictures; keys encrypted; the profile status visible to others). 2026-12-19.
+- [x] `emblema:privacy-play` — `/privacy/` meets Google Play's privacy-policy requirements (Smaltino's Play
+      Console list of 2026-12-21): title "Privacy policy"; what goes to the homeserver (email addresses, device names,
+      searches, IP address and the apps' user agent); push, Firebase (only after sign-in with notifications on;
+      token and installation ID deleted when they go off), UnifiedPush, test notification; maps; photos; HTTPS only;
+      the minimum age, 16; and the GDPR section (controller, legal basis, logs at most 15 days: nginx 14 rotations,
+      journald 14 days with `MaxFileSec=1day`, set by the maintainer; rights; the Dutch DPA). Each point checked in
+      Smaltino's source; the homeserver's own retention stays out (the maintainer). Verified live 3/3. 2026-12-23.

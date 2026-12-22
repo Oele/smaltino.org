@@ -109,6 +109,10 @@ No analytics, no crash reporting, no telemetry, no ads and no tracking. The only
 
 After you sign in at your server's own page, the apps return through links.smaltino.org. That address keeps no access or error logs.
 
+## Age
+
+Smaltino is meant for people aged 16 and older.
+
 ## Who runs Smaltino
 
 Smaltino, its push gateway, its update server, links.smaltino.org and the homeserver cluephone.org are run by Sander Plas (Oele on GitHub, `@oele:cluephone.org` on Matrix).
