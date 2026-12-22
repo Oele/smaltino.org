@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 21 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, and searches, device names, notifications, maps, Firebase, connections and access to your photos on 21 December 2026.*
+*Last changed 22 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps, connections and access to your photos on 21 December 2026, and notifications and Firebase on 22 December 2026.*
 
 ## Your homeserver
 
@@ -101,7 +101,7 @@ In any of the apps, under your account's settings, after your password: Smaltino
 
 ## What Smaltino does not do
 
-No analytics, no crash reporting, no telemetry, no ads and no tracking. The only Google library in the Android app is Firebase Cloud Messaging, for notifications. It starts, and asks Google for a push token, only while notifications are on and you have not chosen UnifiedPush; when you turn notifications off, your homeserver and Google are told to forget the token. With the token comes a Firebase installation ID, which identifies the installation, not you or the device. Firebase also sends Google the app's version and, never linked to an ID, the device's model, brand and Android version, the app store that installed the app, and which Firebase libraries it uses. The iOS app's privacy manifests declare no tracking.
+No analytics, no crash reporting, no telemetry, no ads and no tracking. The only Google library in the Android app is Firebase Cloud Messaging, for notifications. It contacts Google only after you sign in, and only while notifications are on and you have not chosen UnifiedPush: it then asks for a push token, which comes with a Firebase installation ID. That ID identifies the installation, not you or the device. When you turn notifications off, your homeserver forgets the token, and the app has Google delete both the token and the installation ID; when you turn them on again, the app gets a new ID. Firebase also sends Google the app's version and, never linked to an ID, the device's model, brand and Android version, the app store that installed the app, and which Firebase libraries it uses. The iOS app's privacy manifests declare no tracking.
 
 ## Signing in on Android and iOS
 
