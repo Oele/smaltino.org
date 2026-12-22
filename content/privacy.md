@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 22 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, and notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026.*
+*Last changed 23 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, and how long Smaltino's own services keep their logs on 23 December 2026.*
 
 ## Your homeserver
 
@@ -112,6 +112,16 @@ After you sign in at your server's own page, the apps return through links.smalt
 ## Who runs Smaltino
 
 Smaltino, its push gateway, its update server, links.smaltino.org and the homeserver cluephone.org are run by Sander Plas (Oele on GitHub, `@oele:cluephone.org` on Matrix).
+
+## Your rights under the GDPR
+
+For the push gateway, the update server and links.smaltino.org, Sander Plas is the controller under the General Data Protection Regulation (GDPR). These services handle only what this page describes, such as the IP address and user agent of each device that contacts them and the notifications they pass on to Google, Apple or your browser's push service. They do this to provide what you ask for (notifications, updates, the way back to the app after signing in) and to keep the services working and secure (legitimate interest, Article 6(1)(f) GDPR).
+
+The push gateway and the update server keep their logs, with the IP addresses and user agents of the devices that contact them, for at most 15 days. links.smaltino.org keeps none.
+
+Your homeserver, Google, Apple, Giphy, OpenStreetMap, a UnifiedPush distributor you choose and your browser's push service decide for themselves what they keep; their own privacy policies apply. This website is hosted on GitHub Pages, which sees your IP address when you visit it.
+
+You can ask for the data about you, and ask to have it corrected or deleted, to restrict its use or to object to it: write to [hello@smaltino.org](mailto:hello@smaltino.org). You can also complain to the Dutch Data Protection Authority, the [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/en).
 
 ## Questions
 
