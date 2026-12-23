@@ -15,11 +15,6 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Source — Smaltino's planned support for MSC4095.
   - Status — Wacht, 2026-12-17. Smaltino needs to confirm the release and how links are shared.
   - Next — Verify when the sender's server sees the link in encrypted rooms, then update and check the privacy notice.
-- [ ] `emblema:play-videos` — Host the four Play Console videos (foreground services) unlinked under `/play/`.
-  - Source — The maintainer chose smaltino.org over YouTube, 2026-12-23.
-  - Status — Wacht, 2026-12-23. smaltino records them with fictional demo accounts on 2026-12-24 after 07:00.
-  - Next — Check each for server addresses, lab ports and people's names; publish as `/play/<name>.mp4`; give
-    smaltino the four URLs.
 
 ## Tracked on asaroton.org
 
@@ -52,3 +47,7 @@ Rebuilding both sites on upstream changes is tracked as `emblema:rebuilds` in [A
       the minimum age, 16; and the GDPR section (controller, legal basis, logs at most 15 days: nginx 14 rotations,
       journald 14 days with `MaxFileSec=1day`, set by the maintainer; rights; the Dutch DPA). Each point checked in
       Smaltino's source; the homeserver's own retention stays out (the maintainer). Verified live 3/3. 2026-12-23.
+- [x] `emblema:play-videos` — The four Play Console videos for Smaltino's foreground services (camera and
+      microphone, media playback, media projection, location) at `/play/<name>.mp4`, unlinked, kept out of search by
+      `robots.txt`. Recorded by smaltino with demo accounts; frames every 2.5 s and at each scene change checked for server addresses,
+      ports and real names before publishing; metadata stripped. 2026-12-23.
