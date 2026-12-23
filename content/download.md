@@ -10,7 +10,9 @@ lede = "The web app is live. The Android and iOS apps are in testing, on their w
 
 ## Web
 
-Open [chat.cluephone.org](https://chat.cluephone.org/) in your browser. It works with a Matrix account on any homeserver: cluephone.org is only filled in for you, and you can change it on the sign-in screen.
+Open [app.smaltino.org](https://app.smaltino.org/) in your browser. It works with a Matrix account on any homeserver.
+
+If you already use Smaltino at chat.cluephone.org, you can keep doing so. It is the same app; you sign in at each address separately.
 
 ## Android
 

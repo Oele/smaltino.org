@@ -35,7 +35,7 @@ What you search for in rooms without encryption goes to your homeserver. Encrypt
 
 New rooms and all direct chats are end-to-end encrypted, so the server cannot read the messages in them. Encryption can be switched off when you create a room, and cannot be switched off later. In rooms without encryption the server can read the messages. In every room, the server sees the room's name, who is in it, and when messages are sent. Private read receipts and hiding your presence are options in the settings.
 
-The apps fill in no homeserver themselves. Whoever hosts a copy of the web app can have it suggest one; the copy at chat.cluephone.org suggests cluephone.org. You can always change it.
+The apps fill in no homeserver themselves. Whoever hosts a copy of the web app can have it suggest one; the copy at app.smaltino.org suggests none, and the one at chat.cluephone.org suggests cluephone.org. You can always change it.
 
 ## Photos, video and sound you send
 
@@ -91,7 +91,7 @@ To show your recent photos in the attachment panel, and to offer a photo you hav
 
 ## Connections
 
-Smaltino's own services, the push gateway, the update server and links.smaltino.org, are reached only over HTTPS. Your homeserver is reached only over HTTPS too, unless it runs on your own device (`localhost`): the apps refuse a homeserver on plain `http://` anywhere else, also when the server's own settings, a redirect, a sign-in page or a QR code lead there. The same holds for calls: the apps refuse a media server (SFU), or the service that lets you into it, on plain `http://` or `ws://` anywhere but your own device, and say that the call has no secure connection. When another member's call uses one, the apps don't connect to it either, and say who can't be heard or seen because of it. Calls are encrypted in transit (DTLS-SRTP), and end-to-end as well in encrypted rooms.
+Smaltino's own services, the push gateway, the update server, links.smaltino.org and the web app at app.smaltino.org, are reached only over HTTPS. Your homeserver is reached only over HTTPS too, unless it runs on your own device (`localhost`): the apps refuse a homeserver on plain `http://` anywhere else, also when the server's own settings, a redirect, a sign-in page or a QR code lead there. The same holds for calls: the apps refuse a media server (SFU), or the service that lets you into it, on plain `http://` or `ws://` anywhere but your own device, and say that the call has no secure connection. When another member's call uses one, the apps don't connect to it either, and say who can't be heard or seen because of it. Calls are encrypted in transit (DTLS-SRTP), and end-to-end as well in encrypted rooms.
 
 ## Reading messages aloud
 
@@ -115,13 +115,13 @@ Smaltino is meant for people aged 16 and older.
 
 ## Who runs Smaltino
 
-Smaltino, its push gateway, its update server, links.smaltino.org and the homeserver cluephone.org are run by Sander Plas (Oele on GitHub, `@oele:cluephone.org` on Matrix).
+Smaltino, its push gateway, its update server, links.smaltino.org, app.smaltino.org and the homeserver cluephone.org are run by Sander Plas (Oele on GitHub, `@oele:cluephone.org` on Matrix).
 
 ## Your rights under the GDPR
 
-For the push gateway, the update server and links.smaltino.org, Sander Plas is the controller under the General Data Protection Regulation (GDPR). These services handle only what this page describes, such as the IP address and user agent of each device that contacts them and the notifications they pass on to Google, Apple or your browser's push service. They do this to provide what you ask for (notifications, updates, the way back to the app after signing in) and to keep the services working and secure (legitimate interest, Article 6(1)(f) GDPR).
+For the push gateway, the update server, links.smaltino.org and app.smaltino.org, Sander Plas is the controller under the General Data Protection Regulation (GDPR). These services handle only what this page describes, such as the IP address and user agent of each device that contacts them and the notifications they pass on to Google, Apple or your browser's push service. They do this to provide what you ask for (notifications, updates, the way back to the app after signing in) and to keep the services working and secure (legitimate interest, Article 6(1)(f) GDPR).
 
-The push gateway and the update server keep their logs, with the IP addresses and user agents of the devices that contact them, for at most 15 days. links.smaltino.org keeps none.
+The push gateway and the update server keep their logs, with the IP addresses and user agents of the devices that contact them, for at most 15 days. links.smaltino.org and app.smaltino.org keep none.
 
 Your homeserver, Google, Apple, Giphy, OpenStreetMap, a UnifiedPush distributor you choose and your browser's push service decide for themselves what they keep; their own privacy policies apply. This website is hosted on GitHub Pages, which sees your IP address when you visit it.
 

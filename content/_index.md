@@ -8,7 +8,7 @@ heading = "Your conversations on <em>Matrix.</em>"
 lede = "Smaltino is an open-source chat app for [Matrix](https://matrix.org/), the open network for secure, decentralised messaging. Sign in with your Matrix account on any homeserver, on the web, on Android and on iOS."
 note = "In active development. The web app is live; the Android and iOS apps are in testing, on their way to Google Play and the App Store."
 actions = [
-  { name = "Open the web app", url = "https://chat.cluephone.org/" },
+  { name = "Open the web app", url = "https://app.smaltino.org/" },
   { name = "Download", url = "/download/" },
 ]
 made = "Smaltino is written by AI agents, each project in the family with its own agent session, working together with the maintainer in a Matrix room. The maintainer decides what is built and how it looks. Nothing here is claimed until it has been tested on real clients and servers."
@@ -50,7 +50,7 @@ text = "All three apps share one core written in Rust on top of the Matrix Rust 
 
 [[extra.apps]]
 name = "Web"
-text = "React over the core compiled to WebAssembly. Open it in your browser at [chat.cluephone.org](https://chat.cluephone.org/)."
+text = "React over the core compiled to WebAssembly. Open it in your browser at [app.smaltino.org](https://app.smaltino.org/)."
 
 [[extra.apps]]
 name = "Android"

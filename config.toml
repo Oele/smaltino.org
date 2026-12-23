@@ -18,7 +18,7 @@ theme_light = "#fff8f3"
 theme_dark = "#18130b"
 og_image = "images/og.jpg"
 og_image_alt = "Smaltino: “Your conversations on Matrix.” Beside it, the web app with the group chat “Weekend in Lisbon”."
-web_app = "https://chat.cluephone.org/"
+web_app = "https://app.smaltino.org/"
 room = "#smaltino:cluephone.org"
 room_url = "https://matrix.to/#/#smaltino:cluephone.org"
 
@@ -37,7 +37,7 @@ fine = "No cookies, no trackers. Smaltino is open source under the Apache Licens
 [[extra.footer]]
 title = "Smaltino"
 links = [
-  { name = "Open the web app", url = "https://chat.cluephone.org/" },
+  { name = "Open the web app", url = "https://app.smaltino.org/" },
   { name = "Features", url = "/features/" },
   { name = "Download", url = "/download/" },
   { name = "Privacy policy", url = "/privacy/" },
