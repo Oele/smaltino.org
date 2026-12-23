@@ -91,7 +91,7 @@ To show your recent photos in the attachment panel, and to offer a photo you hav
 
 ## Connections
 
-Smaltino's own services, the push gateway, the update server and links.smaltino.org, are reached only over HTTPS. Your homeserver is reached only over HTTPS too, unless it runs on your own device (`localhost`): the apps refuse a homeserver on plain `http://` anywhere else, also when the server's own settings, a redirect, a sign-in page or a QR code lead there. The same holds for calls: the apps refuse a media server (SFU), or the service that lets you into it, on plain `http://` or `ws://` anywhere but your own device, also when another member's call uses one, and say that the call has no secure connection. Calls are encrypted in transit (DTLS-SRTP), and end-to-end as well in encrypted rooms.
+Smaltino's own services, the push gateway, the update server and links.smaltino.org, are reached only over HTTPS. Your homeserver is reached only over HTTPS too, unless it runs on your own device (`localhost`): the apps refuse a homeserver on plain `http://` anywhere else, also when the server's own settings, a redirect, a sign-in page or a QR code lead there. The same holds for calls: the apps refuse a media server (SFU), or the service that lets you into it, on plain `http://` or `ws://` anywhere but your own device, and say that the call has no secure connection. When another member's call uses one, the apps don't connect to it either, and say who can't be heard or seen because of it. Calls are encrypted in transit (DTLS-SRTP), and end-to-end as well in encrypted rooms.
 
 ## Reading messages aloud
 
