@@ -37,3 +37,4 @@ All calls below were end-to-end encrypted two-way video unless said otherwise. T
 | 2026-12-08 | Element Web 1.12.35 | Rings for Vermiculatum's call notification |
 | 2026-12-09 to 2026-12-21 | Asaroton with built-in calls (Musivum), last on LiveKit v1.14.1 | Two Vermiculatum clients: encrypted video with simulcast and key rotation |
 | 2026-12-22 | Element Call 0.30 in Element Web 1.12.38 and in Element X 26.12.3 on Android | Two-way encrypted video, whoever joins first; memberships as state events and as sticky events (`m.rtc.member`) |
+| 2026-12-23 | Asaroton with built-in calls (Musivum), now on webrtc-rs 0.21.5 | Two Vermiculatum clients: encrypted video, keys and leaving; memberships as state events and as sticky events (`m.rtc.member`) |
