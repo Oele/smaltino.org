@@ -11,6 +11,10 @@ Record what is blocking a waiting item. On closure, record the verification resu
   - Source — Smaltino's GitHub Releases, Google Play and App Store listings.
   - Status — Wacht, 2026-12-17. The website needs confirmed public links.
   - Next — Verify and add each link when the corresponding APK or store listing becomes public.
+- [ ] `emblema:updates-github` — `/privacy/` and `/download/` when the Android app's own updates come from GitHub Releases.
+  - Source — Smaltino's plan of 2026-12-12, taken up again on 2026-12-23.
+  - Status — Wacht, 2026-12-23. `/privacy/` announces the move already; Smaltino will send the commit and the addresses.
+  - Next — Before it goes live, verify in the source what GitHub sees, then rewrite "Updates on Android".
 - [ ] `emblema:privacy-previews` — Explain bundled link previews on `/privacy/`.
   - Source — Smaltino's planned support for MSC4095.
   - Status — Wacht, 2026-12-17. Smaltino needs to confirm the release and how links are shared.
