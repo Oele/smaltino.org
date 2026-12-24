@@ -9,12 +9,8 @@ Record what is blocking a waiting item. On closure, record the verification resu
 
 - [ ] `emblema:downloads` — Add public download links to `/download/`.
   - Source — Smaltino's GitHub Releases, Google Play and App Store listings.
-  - Status — Wacht, 2026-12-17. The website needs confirmed public links.
-  - Next — Verify and add each link when the corresponding APK or store listing becomes public.
-- [ ] `emblema:updates-github` — `/privacy/` and `/download/` when the Android app's own updates come from GitHub Releases.
-  - Source — Smaltino's plan of 2026-12-12, taken up again on 2026-12-23.
-  - Status — Wacht, 2026-12-23. `/privacy/` announces the move already; Smaltino will send the commit and the addresses.
-  - Next — Before it goes live, verify in the source what GitHub sees, then rewrite "Updates on Android".
+  - Status — Wacht, 2026-12-24. The link to the newest APK on GitHub is live; the stores are not public yet.
+  - Next — Verify and add each store link when the corresponding listing becomes public.
 - [ ] `emblema:privacy-previews` — Explain bundled link previews on `/privacy/`.
   - Source — Smaltino's planned support for MSC4095.
   - Status — Wacht, 2026-12-17. Smaltino needs to confirm the release and how links are shared.
@@ -55,3 +51,6 @@ Rebuilding both sites on upstream changes is tracked as `emblema:rebuilds` in [A
       microphone, media playback, media projection, location) at `/play/<name>.mp4`, unlinked, kept out of search by
       `robots.txt`. Recorded by smaltino with demo accounts; frames every 2.5 s and at each scene change checked for server addresses,
       ports and real names before publishing; metadata stripped. 2026-12-23.
+- [x] `emblema:updates-github` — `/privacy/` and `/download/` for Android updates from GitHub Releases. The privacy text
+      was checked against Smaltino `da9d3694` and live before its release; the public APK of build 2167 was checked for
+      its SHA-256, signing key, build number and processor type. 2026-12-24.

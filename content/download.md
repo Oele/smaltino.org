@@ -5,7 +5,7 @@ weight = 20
 
 [extra]
 eyebrow = "Web · Android · iOS"
-lede = "The web app is live. The Android and iOS apps are in testing, on their way to Google Play and the App Store."
+lede = "The web app is live and the Android app can be downloaded. The iOS app is in testing. Both apps are on their way to Google Play and the App Store."
 +++
 
 ## Web
@@ -16,9 +16,9 @@ If you already use Smaltino at chat.cluephone.org, you can keep doing so. It is 
 
 ## Android
 
-Android 7.0 or newer. The app is signed with the project's own key and updates itself: you confirm each install.
+[Download the newest APK](https://github.com/Oele/smaltino/releases/latest/download/smaltino.apk), for Android 7.0 or newer on a device with a 64-bit ARM processor, which almost every recent phone has. Android may first ask you to let your browser install apps.
 
-There is no public link for a first install yet. Signed APKs will be published on [GitHub Releases](https://github.com/Oele/smaltino/releases), and the app is on its way to Google Play.
+The app is signed with the project's own key. It looks for new versions on GitHub and updates itself: you confirm each install. [Updates on Android](/privacy/#updates-on-android) says what GitHub sees when it does. Every version from 2167 on, with its SHA-256 checksum, is on [GitHub Releases](https://github.com/Oele/smaltino/releases). The app is on its way to Google Play too.
 
 Notifications use Google Play services. Without them, choose UnifiedPush with a distributor of your choice, or "Stay connected", which keeps a connection open instead of using push.
 
