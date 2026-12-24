@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 23 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, and how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026.*
+*Last changed 24 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, and updates and map settings on Android on 24 December 2026.*
 
 ## Your homeserver
 
@@ -71,7 +71,7 @@ When you search for a GIF, the app asks Giphy directly: Giphy receives your sear
 
 ## Maps
 
-The web and Android apps draw maps from OpenStreetMap tiles; the tile server sees your IP address and the area you look at. Which tiles to use, they read from a small settings file the first time they show a map after starting: both Android versions, from Google Play or not, ask Smaltino's update server, and the web app asks the site it was opened from. That server sees your IP address and the app's or browser's user agent, nothing about your account. The iOS app uses Apple Maps. Places received in encrypted rooms are not drawn on a map unless you switch that on.
+The web and Android apps draw maps from OpenStreetMap tiles; the tile server sees your IP address and the area you look at. Which tiles to use, they read from a small settings file the first time they show a map after starting: both Android versions, from Google Play or not, ask links.smaltino.org (before version 2167: Smaltino's update server), and the web app asks the site it was opened from. That server sees your IP address and the app's or browser's user agent, nothing about your account. The iOS app uses Apple Maps. Places received in encrypted rooms are not drawn on a map unless you switch that on.
 
 Your own position is read only when you send a place or start sharing your live location, for 15 minutes, 1 hour or 8 hours.
 
@@ -81,7 +81,9 @@ Previews of links are fetched by your homeserver, never by your device. In encry
 
 ## Updates on Android
 
-The Android app installed outside Google Play asks Smaltino's update server for the latest version. That server sees your IP address and `smaltino/<version> (Android <release>)`: no account data, no device ID. In the coming weeks this moves to GitHub Releases; GitHub will then see the IP address of each check. The version from Google Play has no updater; it asks the update server only for the map settings (see [Maps](#maps)).
+The Android app installed outside Google Play looks for new versions on [GitHub Releases](https://github.com/Oele/smaltino/releases): at most every half hour while it is on screen and at most every 6 hours otherwise, sooner only after a check or a download that failed. It downloads a new version from there too: ahead of time over Wi-Fi or another unmetered connection, otherwise when you choose to install it. Each time, GitHub sees your IP address and `smaltino/<version> (Android <release>)`: no account data, no device ID, no cookies. Versions before 2167 ask Smaltino's update server instead, until they have been updated; that server sees the same.
+
+The version from Google Play does not look for updates itself: Google Play updates it.
 
 ## On your device
 
@@ -119,11 +121,11 @@ Smaltino, its push gateway, its update server, links.smaltino.org, app.smaltino.
 
 ## Your rights under the GDPR
 
-For the push gateway, the update server, links.smaltino.org and app.smaltino.org, Sander Plas is the controller under the General Data Protection Regulation (GDPR). These services handle only what this page describes, such as the IP address and user agent of each device that contacts them and the notifications they pass on to Google, Apple or your browser's push service. They do this to provide what you ask for (notifications, updates, the way back to the app after signing in) and to keep the services working and secure (legitimate interest, Article 6(1)(f) GDPR).
+For the push gateway, the update server, links.smaltino.org and app.smaltino.org, Sander Plas is the controller under the General Data Protection Regulation (GDPR). These services handle only what this page describes, such as the IP address and user agent of each device that contacts them and the notifications they pass on to Google, Apple or your browser's push service. They do this to provide what you ask for (notifications, updates, map settings, the way back to the app after signing in) and to keep the services working and secure (legitimate interest, Article 6(1)(f) GDPR).
 
 The push gateway and the update server keep their logs, with the IP addresses and user agents of the devices that contact them, for at most 15 days. links.smaltino.org and app.smaltino.org keep none.
 
-Your homeserver, Google, Apple, Giphy, OpenStreetMap, a UnifiedPush distributor you choose and your browser's push service decide for themselves what they keep; their own privacy policies apply. This website is hosted on GitHub Pages, which sees your IP address when you visit it.
+Your homeserver, Google, Apple, GitHub, Giphy, OpenStreetMap, a UnifiedPush distributor you choose and your browser's push service decide for themselves what they keep; their own privacy policies apply. This website is hosted on GitHub Pages, which sees your IP address when you visit it.
 
 You can ask for the data about you, and ask to have it corrected or deleted, to restrict its use or to object to it: write to [hello@smaltino.org](mailto:hello@smaltino.org). You can also complain to the Dutch Data Protection Authority, the [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/en).
 
