@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 24 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, and updates and map settings on Android on 24 December 2026.*
+*Last changed 25 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, and calls on the iPhone and the conversion of videos on 25 December 2026.*
 
 ## Your homeserver
 
@@ -39,7 +39,7 @@ The apps fill in no homeserver themselves. Whoever hosts a copy of the web app c
 
 ## Photos, video and sound you send
 
-Before a photo, GIF, sticker, video, sound file or voice message leaves your device, Smaltino removes the details stored inside the file: the camera, the place, the time and the author. That includes what you paste, take with the camera or share from another app, GIFs from the GIF search, thumbnails and reduced pictures. It cannot be switched off; with "Send pictures smaller" off, a photo goes at full size, still without those details. The picture and sound themselves are not re-encoded. Documents such as PDFs, and TIFF files, are sent unchanged.
+Before a photo, GIF, sticker, video, sound file or voice message leaves your device, Smaltino removes the details stored inside the file: the camera, the place, the time and the author. That includes what you paste, take with the camera or share from another app, GIFs from the GIF search, thumbnails and reduced pictures. It cannot be switched off; with "Send pictures smaller" off, a photo goes at full size, still without those details. Removing them does not re-encode the picture or the sound, except that a photo lying on its side is turned upright. With "Send pictures smaller" on, the app does make large photos and videos smaller, and turns HEVC and HDR video into ordinary H.264 where the device or browser can. That happens on your own device. Documents such as PDFs, and TIFF files, are sent unchanged.
 
 Separate location tracks in videos, such as those an iPhone or an action camera records, are emptied as well. On an iPhone video this also drops extras such as the focus data of Cinematic mode. Forwarding a message reuses the file already on the server, so media someone sent with another app reach the room as that person sent them.
 
@@ -47,13 +47,15 @@ Separate location tracks in videos, such as those an iPhone or an action camera 
 
 Sound, video and screen sharing go through the media server (SFU) your homeserver names. In encrypted rooms they are end-to-end encrypted, so the media server cannot see or hear them. It does see who is in the call and when, their IP addresses, who is speaking at any moment, and how much audio and video each sends.
 
+**On iPhone and iPad.** When someone calls you while Smaltino is not on screen, iOS shows its own call screen. The app gives iOS the words for it on the device itself: who is calling and, in a group, the name of the room. It does the same for a call you start or join in the app. With "Show in notifications" set to "Nothing", iOS is told only that there is a call. Calls in Smaltino are kept out of the device's list of recent calls, which iCloud can share with your other Apple devices. Where the device's region is set to mainland China, there is no call screen and a call is an ordinary notification.
+
 ## Encryption keys
 
 Smaltino sets up cross-signing and a backup of your encryption keys on the server for you. The backup is protected by a recovery key that only you hold. The backup and the secret storage that keeps the cross-signing keys are encrypted with it: the server sees that they are there, not what is in them.
 
 ## Push notifications
 
-**Android (Firebase Cloud Messaging) and iOS (Apple Push Notification service).** Your homeserver sends only the event ID, the room ID and your unread count, through Smaltino's push gateway, to Google or Apple. The app then fetches the message itself and decrypts it on the device. Google and Apple see no sender and no text. On iOS the notification carries a random tag for the account, never your Matrix ID.
+**Android (Firebase Cloud Messaging) and iOS (Apple Push Notification service).** Your homeserver sends only the event ID, the room ID and your unread count, through Smaltino's push gateway, to Google or Apple. The app then fetches the message itself and decrypts it on the device. Google and Apple see no sender and no text. On iOS the notification carries a random tag for the account, never your Matrix ID. An incoming call arrives as the same kind of notification: that it is a call is found out on the device. The app sends the separate push token that iOS has for calls to nobody.
 
 **Android without Google.** With UnifiedPush, the distributor you choose (its server, or UnifiedPush's public Matrix gateway) sees the event ID and room ID. With "Stay connected" the app keeps its own connection to your homeserver. On a device without Google Play services there is then no push at all; on one with them, notifications still also go through Firebase Cloud Messaging.
 
