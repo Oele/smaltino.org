@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 25 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, and calls on the iPhone and the conversion of videos on 25 December 2026.*
+*Last changed 25 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, and calls on the iPhone and over Android's lock screen, the conversion of videos and creating an account on 25 December 2026.*
 
 ## Your homeserver
 
@@ -46,6 +46,8 @@ Separate location tracks in videos, such as those an iPhone or an action camera 
 ## Calls
 
 Sound, video and screen sharing go through the media server (SFU) your homeserver names. In encrypted rooms they are end-to-end encrypted, so the media server cannot see or hear them. It does see who is in the call and when, their IP addresses, who is speaking at any moment, and how much audio and video each sends.
+
+**On Android.** When someone calls you while the device is locked, Smaltino can show the call over the lock screen: who is calling, with their picture, and nothing else of your account. With "Show in notifications" set to "Nothing", it shows only that there is a call.
 
 **On iPhone and iPad.** When someone calls you while Smaltino is not on screen, iOS shows its own call screen. The app gives iOS the words for it on the device itself: who is calling and, in a group, the name of the room. It does the same for a call you start or join in the app. With "Show in notifications" set to "Nothing", iOS is told only that there is a call. Calls in Smaltino are kept out of the device's list of recent calls, which iCloud can share with your other Apple devices. Where the device's region is set to mainland China, there is no call screen and a call is an ordinary notification.
 
@@ -108,6 +110,10 @@ In any of the apps, under your account's settings, after your password: Smaltino
 ## What Smaltino does not do
 
 No analytics, no crash reporting, no telemetry, no ads and no tracking. The only Google library in the Android app is Firebase Cloud Messaging, for notifications. It asks Google for a push token only after you sign in, and only while notifications are on and you have not chosen UnifiedPush. With the token comes a Firebase installation ID, which identifies the installation, not you or the device. When you turn notifications off, your homeserver forgets the token, and the app has Google delete both the token and the installation ID; when you turn them on again, the app gets a new ID. Otherwise the app contacts Google only once, after an update with notifications off, to have Google delete an installation ID an earlier version may have left there; where there is none, nothing reaches Google's servers. Firebase also sends Google the app's version and, never linked to an ID, the device's model, brand and Android version, the app store that installed the app, and which Firebase libraries it uses. The iOS app's privacy manifests declare no tracking.
+
+## Creating an account
+
+Smaltino itself has no accounts. Where your homeserver lets people make one at its own page, the sign-in screen has a button "Create account", which opens that page in a browser window. What you fill in there, such as a username, an email address or a password, goes to that server, and not to the app or to any of Smaltino's own services. The server's own terms and privacy policy apply.
 
 ## Signing in on Android and iOS
 
