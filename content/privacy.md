@@ -81,7 +81,7 @@ Your own position is read only when you send a place or start sharing your live 
 
 ## Link previews
 
-Previews of links are fetched by your homeserver, never by your device. In encrypted rooms that happens only after you switch on "Link previews in encrypted rooms".
+Previews of links are fetched by your homeserver, never by your device. In encrypted rooms that happens only after you switch on "Link previews in encrypted rooms". A link hidden in a spoiler gets no preview until you open it.
 
 ## Updates on Android
 

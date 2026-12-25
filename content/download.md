@@ -31,3 +31,5 @@ iOS 17 or newer, on iPhone and iPad. The app is in TestFlight, for invited teste
 ## Any Matrix account
 
 Smaltino works with your Matrix account on any homeserver. You do not need an account on cluephone.org.
+
+No account yet? Enter a homeserver on the sign-in screen. If that server lets people make an account at its own page, Smaltino shows "Create account" and opens that page for you.
