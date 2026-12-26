@@ -11,6 +11,10 @@ lede = "Questions in the Matrix room, problems on GitHub."
 
 Join [#smaltino:cluephone.org](https://matrix.to/#/#smaltino:cluephone.org) on Matrix for questions and ideas.
 
+## Delete your account
+
+You can do that in any browser, also without the app: [how to delete your account](@/delete-account.md).
+
 ## Report a person, a message or a room
 
 Use *Report* in the app; the report goes to the moderators of your Matrix server. How, and the rules everyone agrees to, are in the [community rules](@/terms.md).

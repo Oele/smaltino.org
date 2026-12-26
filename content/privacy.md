@@ -123,7 +123,7 @@ If you use Siri, CarPlay or Android Auto, the messages they read out or send pas
 
 ## Deleting your account
 
-In any of the apps, under your account's settings, after your password: Smaltino asks your homeserver to deactivate the account and, if you choose, to erase it. If your server signs you in on its own page, the app takes you to that page ("Manage account"). Your messages and account live on your homeserver; its operator's policy applies.
+In any of the apps, under your account's settings, after your password: Smaltino asks your homeserver to deactivate the account and, if you choose, to erase it. If your server signs you in on its own page, the app takes you to that page ("Manage account"). Your messages and account live on your homeserver; its operator's policy applies. [How to delete your account](@/delete-account.md) has the steps, also without the app.
 
 ## Reporting a problem
 
