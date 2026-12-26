@@ -18,6 +18,9 @@ from pathlib import Path
 
 STATUSES = ("yes", "partly", "no", "does not apply")
 STATUS = re.compile(r"(yes|partly|no|does not apply)\b", re.I)
+# A link to a page beside the table, such as (EMOJI.md): on the site it goes to that page on GitHub.
+BESIDE = re.compile(r"\]\((?![a-z][a-z0-9+.-]*:|[/#])([^)\s]+)\)", re.I)
+DOCS = "https://github.com/Oele/smaltino/blob/main/docs/"
 
 
 def cells(line):
@@ -51,7 +54,7 @@ def parse(text):
         found = [status(c) for c in row[1:]]
         if None in found:
             sys.exit(f"docs/FEATURES.md:{n}: a cell that does not start with {', '.join(STATUSES)}")
-        current["rows"].append({"feature": row[0], "status": found})
+        current["rows"].append({"feature": BESIDE.sub(rf"]({DOCS}\1)", row[0]), "status": found})
     if not sections or not clients:
         sys.exit("docs/FEATURES.md: no feature table found")
     return clients, sections
