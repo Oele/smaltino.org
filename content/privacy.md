@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 25 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, and calls on the iPhone and over Android's lock screen, the conversion of videos and creating an account on 25 December 2026.*
+*Last changed 26 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, calls on the iPhone and over Android's lock screen, the conversion of videos and creating an account on 25 December 2026, and your own lists, emoji and stickers, device names, QR codes, Android's share sheet and reporting a problem on 26 December 2026.*
 
 ## Your homeserver
 
@@ -22,6 +22,7 @@ Some settings are kept with your account, so that your other devices follow them
 - whether others see your read receipts, that you are online and that you are typing;
 - how far you have read in each room, and the rooms you marked as favourite, low priority or unread;
 - which rooms are direct chats, and with whom;
+- the lists you make of your own conversations: their names, and which conversations are in them;
 - the people you ignore, and your notification settings;
 - your recently used emoji, and the sticker and emoji packs you use everywhere;
 - whether the room directory shows rooms for adults;
@@ -29,17 +30,19 @@ Some settings are kept with your account, so that your other devices follow them
 
 Your encryption keys are kept with your account too, but encrypted: see [Encryption keys](#encryption-keys). Your profile, with your name, your picture and a status if you set one, is not private: others can see it.
 
-Each device you sign in with gets a name on your homeserver: "Smaltino on" and the device's model on Android (for example "Smaltino on Pixel 8"), "Smaltino on iPhone" or "Smaltino on iPad" on iOS, and "Smaltino web" in a browser. If you sign in on your server's own page, the server chooses the name. Other people can often see these names.
+Each device you sign in with gets a name on your homeserver: "Smaltino on" and the device's model on Android (for example "Smaltino on Pixel 8"), "Smaltino on iPhone" or "Smaltino on iPad" on iOS, and the browser and the system on the web (for example "Smaltino web (Firefox, Windows)"), without version numbers. Smaltino gives the name once you are signed in, also if you signed in on your server's own page. A browser that is still called "Smaltino web", from before version 2761, gets its new name the next time you open the app. Other people can often see these names.
 
 What you search for in rooms without encryption goes to your homeserver. Encrypted rooms are searched on your device, in the messages it has stored. When you look for people or for public rooms, what you type goes to your homeserver too, and on to another server if you name one.
 
-New rooms and all direct chats are end-to-end encrypted, so the server cannot read the messages in them. Encryption can be switched off when you create a room, and cannot be switched off later. In rooms without encryption the server can read the messages. In every room, the server sees the room's name, who is in it, and when messages are sent. Private read receipts and hiding your presence are options in the settings.
+New rooms and all direct chats are end-to-end encrypted, so the server cannot read the messages in them. Encryption can be switched off when you create a room, and cannot be switched off later. In rooms without encryption the server can read the messages. In every room, the server sees the room's name, who is in it, and when messages are sent. Matrix does not encrypt reactions either, or the reason you give when you delete a message: even in an encrypted room, the server can see which emoji you react with, that you raise your hand in a call, and that reason. Private read receipts and hiding your presence are options in the settings.
 
 The apps fill in no homeserver themselves. Whoever hosts a copy of the web app can have it suggest one; the copy at app.smaltino.org suggests none, and the one at chat.cluephone.org suggests cluephone.org. You can always change it.
 
 ## Photos, video and sound you send
 
 Before a photo, GIF, sticker, video, sound file or voice message leaves your device, Smaltino removes the details stored inside the file: the camera, the place, the time and the author. That includes what you paste, take with the camera or share from another app, GIFs from the GIF search, thumbnails and reduced pictures. It cannot be switched off; with "Send pictures smaller" off, a photo goes at full size, still without those details. Removing them does not re-encode the picture or the sound, except that a photo lying on its side is turned upright. With "Send pictures smaller" on, the app does make large photos and videos smaller, and turns HEVC and HDR video into ordinary H.264 where the device or browser can. That happens on your own device. Documents such as PDFs, and TIFF files, are sent unchanged.
+
+Pictures you import into a room's emoji pack are an exception: with "Import pictures", "Import folder", "Paste pictures" and "Import ZIP" they are uploaded as they are, with any details stored inside them. Don't import photos that way if those details, such as the place, should stay private. Pictures you add to a pack in the other ways are sent without them.
 
 Separate location tracks in videos, such as those an iPhone or an action camera records, are emptied as well. On an iPhone video this also drops extras such as the focus data of Cinematic mode. Forwarding a message reuses the file already on the server, so media someone sent with another app reach the room as that person sent them.
 
@@ -73,6 +76,17 @@ The push gateway stores no notifications, and logs no message content, room IDs 
 
 When you search for a GIF, the app asks Giphy directly: Giphy receives your search text (or nothing, for the trending list), your IP address and the app's user agent. Nothing about your account or your rooms. The GIF you choose is sent as an ordinary picture, so the people who receive it never contact Giphy.
 
+## Emoji and stickers
+
+The pictures in packs of emoji and stickers are never encrypted, not even in an encrypted room: the server can see them. Your own emoji and stickers are kept in a private room of your own on your homeserver, or with your account if the server lets the app make no room. Smaltino doesn't show that room; other Matrix apps show it, as "My emoji" or that name in your language.
+
+You can add emoji from a Mastodon server and sticker packs from Signal. Your device or browser then fetches them from there directly, and only after you choose "Show emoji" or "Show stickers":
+
+- **Mastodon.** The server you name, and the server where it keeps its pictures, see your IP address and what is asked for.
+- **Signal.** Signal's server sees your IP address and which sticker pack it is. The key in the link, which opens the pack, stays on your device.
+
+The apps say only "Smaltino" about themselves. A browser also sends its user agent and the address of the web app. These servers get nothing about your account or your rooms. What you add is then uploaded to your homeserver.
+
 ## Maps
 
 The web and Android apps draw maps from OpenStreetMap tiles; the tile server sees your IP address and the area you look at. Which tiles to use, they read from a small settings file the first time they show a map after starting: both Android versions, from Google Play or not, ask links.smaltino.org (before version 2167: Smaltino's update server), and the web app asks the site it was opened from. That server sees your IP address and the app's or browser's user agent, nothing about your account. The iOS app uses Apple Maps. Places received in encrypted rooms are not drawn on a map unless you switch that on.
@@ -95,6 +109,10 @@ The Android and iOS apps keep each account's data encrypted with a random key he
 
 To show your recent photos in the attachment panel, and to offer a photo you have just taken, the Android app from the website and the iOS app read the photos on your device, if you allow it. The Android app from Google Play does not read your photos; it uses Android's photo picker. A photo leaves your device only when you send it.
 
+When you scan a QR code, to sign in or to verify a device or a person, the Android or iOS app reads the camera's picture on your device. It keeps no picture and sends none. The web app shows a code and does not use the camera for it.
+
+From Android 10 on, your latest conversations, four at most, are in Android's share sheet and under a long press on the app's icon. For that, the app gives Android their names and pictures, on the device itself. It gives none if you use the app lock or parental control, or if "Show in notifications" is set to "Nothing".
+
 ## Connections
 
 Smaltino's own services, the push gateway, the update server, links.smaltino.org and the web app at app.smaltino.org, are reached only over HTTPS. Your homeserver is reached only over HTTPS too, unless it runs on your own device (`localhost`): the apps refuse a homeserver on plain `http://` anywhere else, also when the server's own settings, a redirect, a sign-in page or a QR code lead there. The same holds for calls: the apps refuse a media server (SFU), or the service that lets you into it, on plain `http://` or `ws://` anywhere but your own device, and say that the call has no secure connection. When another member's call uses one, the apps don't connect to it either, and say who can't be heard or seen because of it. Calls are encrypted in transit (DTLS-SRTP), and end-to-end as well in encrypted rooms.
@@ -106,6 +124,12 @@ If you use Siri, CarPlay or Android Auto, the messages they read out or send pas
 ## Deleting your account
 
 In any of the apps, under your account's settings, after your password: Smaltino asks your homeserver to deactivate the account and, if you choose, to erase it. If your server signs you in on its own page, the app takes you to that page ("Manage account"). Your messages and account live on your homeserver; its operator's policy applies.
+
+## Reporting a problem
+
+"Report a problem", under "About" on your account page in the app, shows a short log: the app's version and the last changes in the state of the connection with your homeserver, 32 at most, each with the number of seconds since the first. It contains no messages, names, addresses or error texts. The app sends it to nobody. It leaves your device only if you copy or share it.
+
+Reporting a message, a person or a room is something else: that report goes to your homeserver, for the people who run it, with the reason you give.
 
 ## What Smaltino does not do
 
@@ -133,7 +157,7 @@ For the push gateway, the update server, links.smaltino.org and app.smaltino.org
 
 The push gateway and the update server keep their logs, with the IP addresses and user agents of the devices that contact them, for at most 15 days. links.smaltino.org and app.smaltino.org keep none.
 
-Your homeserver, Google, Apple, GitHub, Giphy, OpenStreetMap, a UnifiedPush distributor you choose and your browser's push service decide for themselves what they keep; their own privacy policies apply. This website is hosted on GitHub Pages, which sees your IP address when you visit it.
+Your homeserver, Google, Apple, GitHub, Giphy, OpenStreetMap, Signal, a Mastodon server you take emoji from, a UnifiedPush distributor you choose and your browser's push service decide for themselves what they keep; their own privacy policies apply. This website is hosted on GitHub Pages, which sees your IP address when you visit it.
 
 You can ask for the data about you, and ask to have it corrected or deleted, to restrict its use or to object to it: write to [hello@smaltino.org](mailto:hello@smaltino.org). You can also complain to the Dutch Data Protection Authority, the [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/en).
 

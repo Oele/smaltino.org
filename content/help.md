@@ -17,7 +17,7 @@ Use *Report* in the app; the report goes to the moderators of your Matrix server
 
 ## Report a problem
 
-Open an issue on GitHub: [Oele/smaltino/issues](https://github.com/Oele/smaltino/issues). Say which app (web, Android or iOS) and which version, what you did, what you expected and what happened.
+Open an issue on GitHub: [Oele/smaltino/issues](https://github.com/Oele/smaltino/issues). Say which app (web, Android or iOS) and which version, what you did, what you expected and what happened. If it is about the connection, add the short log that "Report a problem" shows, under "About" on your account page in the app: it contains no messages, names or addresses.
 
 ## Security problems
 
