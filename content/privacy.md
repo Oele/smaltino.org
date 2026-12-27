@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 27 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names and maps on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, calls on the iPhone and over Android's lock screen, the conversion of videos and creating an account on 25 December 2026, your own lists, device names, QR codes, Android's share sheet and reporting a problem on 26 December 2026, and pictures in emoji and sticker packs, damaged pictures, forwarding and access to your photos on 27 December 2026.*
+*Last changed 27 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names and maps on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, calls on the iPhone and over Android's lock screen, the conversion of videos and creating an account on 25 December 2026, your own lists, device names, QR codes, Android's share sheet and reporting a problem on 26 December 2026, and pictures in emoji and sticker packs, damaged pictures, forwarding, access to your photos and link previews on 27 December 2026.*
 
 ## Your homeserver
 
@@ -97,7 +97,14 @@ Your own position is read only when you send a place or start sharing your live 
 
 ## Link previews
 
-Previews of links are fetched by your homeserver, never by your device. In encrypted rooms that happens only after you switch on "Link previews in encrypted rooms". A link hidden in a spoiler gets no preview until you open it.
+Previews of links are fetched by your homeserver, never by your device. Your homeserver learns the link; the website does not learn your IP address.
+
+- **In rooms without encryption** this happens by itself, for links in the messages you see and for a link you are writing: a moment after you have typed it, before you send the message.
+- **In encrypted rooms** your homeserver is asked about a link you are writing only if you choose "Add a preview". If you switch on "Link previews in encrypted rooms", previews come by themselves there too, and your homeserver learns those links.
+
+The preview above the box goes along with your message, so that the others' apps need not ask their own servers about the link. In an encrypted room it is encrypted too, with its picture. You can take it away before you send the message.
+
+A link hidden in a spoiler gets no preview until you open it. If your homeserver says that it makes no previews, the app does not ask it for any.
 
 ## Updates on Android
 
