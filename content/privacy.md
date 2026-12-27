@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 26 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names, maps and access to your photos on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, calls on the iPhone and over Android's lock screen, the conversion of videos and creating an account on 25 December 2026, and your own lists, emoji and stickers, device names, QR codes, Android's share sheet and reporting a problem on 26 December 2026.*
+*Last changed 27 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names and maps on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, calls on the iPhone and over Android's lock screen, the conversion of videos and creating an account on 25 December 2026, your own lists, device names, QR codes, Android's share sheet and reporting a problem on 26 December 2026, and pictures in emoji and sticker packs, damaged pictures, forwarding and access to your photos on 27 December 2026.*
 
 ## Your homeserver
 
@@ -40,11 +40,13 @@ The apps fill in no homeserver themselves. Whoever hosts a copy of the web app c
 
 ## Photos, video and sound you send
 
-Before a photo, GIF, sticker, video, sound file or voice message leaves your device, Smaltino removes the details stored inside the file: the camera, the place, the time and the author. That includes what you paste, take with the camera or share from another app, GIFs from the GIF search, thumbnails and reduced pictures. It cannot be switched off; with "Send pictures smaller" off, a photo goes at full size, still without those details. Removing them does not re-encode the picture or the sound, except that a photo lying on its side is turned upright. With "Send pictures smaller" on, the app does make large photos and videos smaller, and turns HEVC and HDR video into ordinary H.264 where the device or browser can. That happens on your own device. Documents such as PDFs, and TIFF files, are sent unchanged.
+Before a photo, GIF, sticker, video, sound file or voice message leaves your device, Smaltino removes the details stored inside the file: the camera, the place, the time and the author. That includes what you paste, take with the camera or share from another app, GIFs from the GIF search, thumbnails and reduced pictures. It cannot be switched off; with "Send pictures smaller" off, a photo goes at full size, still without those details. Removing them does not re-encode the picture or the sound, except that a photo lying on its side is turned upright, and that a damaged picture is saved again. If the details cannot be taken out of a damaged picture, it is not sent. With "Send pictures smaller" on, the app does make large photos and videos smaller, and turns HEVC and HDR video into ordinary H.264 where the device or browser can. That happens on your own device. Documents such as PDFs, and TIFF files, are sent unchanged.
 
-Pictures you import into a room's emoji pack are an exception: with "Import pictures", "Import folder", "Paste pictures" and "Import ZIP" they are uploaded as they are, with any details stored inside them. Don't import photos that way if those details, such as the place, should stay private. Pictures you add to a pack in the other ways are sent without them.
+The pictures in an emoji or sticker pack are not encrypted, also when the pack belongs to an encrypted room. Smaltino takes the same details out of them, whichever way you add them. Versions before 3010 did not do that for pictures you imported from files, a folder, the clipboard or a ZIP. Those pictures still have their details. To clean such a pack, remove them from it and add them again; the old files stay on the server.
 
-Separate location tracks in videos, such as those an iPhone or an action camera records, are emptied as well. On an iPhone video this also drops extras such as the focus data of Cinematic mode. Forwarding a message reuses the file already on the server, so media someone sent with another app reach the room as that person sent them.
+Separate location tracks in videos, such as those an iPhone or an action camera records, are emptied as well. On an iPhone video this also drops extras such as the focus data of Cinematic mode.
+
+**Forwarding.** When you forward a photo, video or file, Smaltino uploads it again for the conversation it goes to, encrypted if that conversation is encrypted. Versions before 3010 reused the file that was already on the server. Smaltino takes nothing out of a file you forward: what someone sent with another app arrives as that person sent it. A forwarded message also says who wrote the original, in which room and when.
 
 ## Calls
 
@@ -107,7 +109,7 @@ The version from Google Play does not look for updates itself: Google Play updat
 
 The Android and iOS apps keep each account's data encrypted with a random key held in the Android Keystore or the iOS Keychain (on Android, for sign-ins since 19 November 2026 and where the Keystore works). The web app's data in your browser is not encrypted by the app; your browser's own protection applies.
 
-To show your recent photos in the attachment panel, and to offer a photo you have just taken, the Android app from the website and the iOS app read the photos on your device, if you allow it. The Android app from Google Play does not read your photos; it uses Android's photo picker. A photo leaves your device only when you send it.
+To show your recent photos in the attachment panel, and to offer a photo you have just taken, the Android app from the website and the iOS app read the photos on your device, if you allow it. Since version 3010, they ask for that only when you touch "Show recent photos here". The Android app from Google Play does not read your photos; it uses Android's photo picker. A photo leaves your device only when you send it.
 
 When you scan a QR code, to sign in or to verify a device or a person, the Android or iOS app reads the camera's picture on your device. It keeps no picture and sends none. The web app shows a code and does not use the camera for it.
 
@@ -123,7 +125,7 @@ If you use Siri, CarPlay or Android Auto, the messages they read out or send pas
 
 ## Deleting your account
 
-In any of the apps, under your account's settings, after your password: Smaltino asks your homeserver to deactivate the account and, if you choose, to erase it. If your server signs you in on its own page, the app takes you to that page ("Manage account"). Your messages and account live on your homeserver; its operator's policy applies. [How to delete your account](@/delete-account.md) has the steps, also without the app.
+In any of the apps, on the page *Account* of the settings, after your password: Smaltino asks your homeserver to deactivate the account and, if you choose, to erase it. If your server signs you in on its own page, the app takes you to that page ("Manage account"). Your messages and account live on your homeserver; its operator's policy applies. [How to delete your account](@/delete-account.md) has the steps, also without the app.
 
 ## Reporting a problem
 

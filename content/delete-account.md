@@ -9,14 +9,14 @@ lede = "You can delete the account you use with Smaltino in any browser. You do 
 
 ## In a browser
 
-1. Open [app.smaltino.org](https://app.smaltino.org/) and sign in with your account. If Smaltino asks you to confirm that it is you, you can choose *Continue without confirming*.
-2. Click your own name, above the list of conversations, and choose the tab *Profile*.
-3. Under *Account*, at the bottom, choose **Delete account**.
+1. Open [app.smaltino.org](https://app.smaltino.org/) and sign in with your account. If Smaltino asks you to verify this device, you can skip that: choose *Can't confirm?* and then *Continue without confirming*.
+2. Click your own name, above the list of conversations. The settings open. Click your name there too, at the top of the list.
+3. Scroll down to *Account* and choose **Delete account**.
 4. Enter your password and choose **Delete account** again. This cannot be undone.
 
 Do you see **Manage account** instead? Then your server looks after its accounts on a page of its own. The button opens that page, and you delete the account there.
 
-The Android and iOS apps have the same button, on your account page.
+The Android and iOS apps have the same button, on the page *Account* of the settings.
 
 ## If you cannot sign in any more
 
