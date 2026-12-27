@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 27 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names and maps on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, calls on the iPhone and over Android's lock screen, the conversion of videos and creating an account on 25 December 2026, your own lists, device names, QR codes, Android's share sheet and reporting a problem on 26 December 2026, and pictures in emoji and sticker packs, damaged pictures, forwarding, access to your photos and link previews on 27 December 2026.*
+*Last changed 27 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names and maps on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, calls on the iPhone and over Android's lock screen, the conversion of videos and creating an account on 25 December 2026, your own lists, device names, QR codes, Android's share sheet and reporting a problem on 26 December 2026, and pictures in emoji and sticker packs, damaged pictures, forwarding, the files of deleted messages, access to your photos and link previews on 27 December 2026.*
 
 ## Your homeserver
 
@@ -47,6 +47,8 @@ The pictures in an emoji or sticker pack are not encrypted, also when the pack b
 Separate location tracks in videos, such as those an iPhone or an action camera records, are emptied as well. On an iPhone video this also drops extras such as the focus data of Cinematic mode.
 
 **Forwarding.** When you forward a photo, video or file, Smaltino uploads it again for the conversation it goes to, encrypted if that conversation is encrypted. Versions before 3010 reused the file that was already on the server. Smaltino takes nothing out of a file you forward: what someone sent with another app arrives as that person sent it. A forwarded message also says who wrote the original, in which room and when.
+
+**Deleting.** When you delete a message of your own with a photo, video, voice message or other file, Smaltino also asks your homeserver to delete the file and its small version. That works only where the homeserver lets users delete their files. If the server cannot do it at once, the app keeps asking for up to 30 days. It does not ask while your device knows of another message or an emoji or sticker pack that uses the same file, and never for stickers, emoji, maps or the pictures of link previews. Copies that other homeservers and other people's devices already have stay there. If someone forwarded your file with another app, or with a version of Smaltino before 3010, that message may use the same file, and then it disappears there too. Versions before 3051 left the files of deleted messages on the server.
 
 ## Calls
 
@@ -102,7 +104,7 @@ Previews of links are fetched by your homeserver, never by your device. Your hom
 - **In rooms without encryption** this happens by itself, for links in the messages you see and for a link you are writing: a moment after you have typed it, before you send the message.
 - **In encrypted rooms** your homeserver is asked about a link you are writing only if you choose "Add a preview". If you switch on "Link previews in encrypted rooms", previews come by themselves there too, and your homeserver learns those links.
 
-The preview above the box goes along with your message, so that the others' apps need not ask their own servers about the link. In an encrypted room it is encrypted too, with its picture. You can take it away before you send the message.
+The preview above the box goes along with your message, so that the others' apps need not ask their own servers about the link. In an encrypted room it is encrypted too, with its picture. You can take it away before you send the message. When you forward a message, its preview goes along: the one its sender sent, or else the one your device already had. No homeserver is asked about the link for that.
 
 A link hidden in a spoiler gets no preview until you open it. If your homeserver says that it makes no previews, the app does not ask it for any.
 
