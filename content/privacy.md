@@ -129,7 +129,7 @@ In any of the apps, on the page *Account* of the settings, after your password: 
 
 ## Reporting a problem
 
-"Report a problem", under "About" on your account page in the app, shows a short log: the app's version and the last changes in the state of the connection with your homeserver, 32 at most, each with the number of seconds since the first. It contains no messages, names, addresses or error texts. The app sends it to nobody. It leaves your device only if you copy or share it.
+"Report a problem", under "About and help" in the app's settings, shows a short log: the app's version and the last changes in the state of the connection with your homeserver, 32 at most, each with the number of seconds since the first. It contains no messages, names, addresses or error texts. The app sends it to nobody. It leaves your device only if you copy or share it.
 
 Reporting a message, a person or a room is something else: that report goes to your homeserver, for the people who run it, with the reason you give.
 
