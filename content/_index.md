@@ -62,7 +62,7 @@ text = "SwiftUI, with iOS’s own sheets, alerts and text sizes. The youngest of
 
 [[extra.features]]
 title = "Sign in your way"
-text = "With a password, with your server’s own sign-in page (OAuth 2.0 or single sign-on), or with a QR code shown by a device that is already signed in."
+text = "With a password, with your server’s own sign-in page (OAuth 2.0 or single sign-on), or with a QR code and a device that is already signed in. One of the two needs the Android or iOS app to scan the code: the web app only shows one."
 
 [[extra.features]]
 title = "Encrypted by default"
