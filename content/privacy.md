@@ -7,7 +7,7 @@ weight = 40
 lede = "Smaltino has no analytics, crash reports, telemetry, ads or tracking. But a chat app talks to servers, and this page says which ones see what."
 +++
 
-*Last changed 27 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names and maps on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, calls on the iPhone and over Android's lock screen, the conversion of videos and creating an account on 25 December 2026, your own lists, device names, QR codes, Android's share sheet and reporting a problem on 26 December 2026, and pictures in emoji and sticker packs, damaged pictures, forwarding, the files of deleted messages, access to your photos and link previews on 27 December 2026.*
+*Last changed 29 December 2026. The points below were checked against the app's source code and its tests on 11 December 2026, the section on photos, video and sound on 18 December 2026, the settings kept with your account on 19 December 2026, searches, device names and maps on 21 December 2026, notifications, Firebase, connections and what the apps tell servers about themselves on 22 December 2026, how long Smaltino's own services keep their logs and the secure connection for calls on 23 December 2026, updates and map settings on Android on 24 December 2026, calls on the iPhone and over Android's lock screen, the conversion of videos and creating an account on 25 December 2026, your own lists, device names, QR codes, Android's share sheet and reporting a problem on 26 December 2026, pictures in emoji and sticker packs, damaged pictures, forwarding, the files of deleted messages, access to your photos and link previews on 27 December 2026, and the media servers and STUN servers of a call on 29 December 2026.*
 
 ## Your homeserver
 
@@ -52,7 +52,11 @@ Separate location tracks in videos, such as those an iPhone or an action camera 
 
 ## Calls
 
-Sound, video and screen sharing go through the media server (SFU) your homeserver names. In encrypted rooms they are end-to-end encrypted, so the media server cannot see or hear them. It does see who is in the call and when, their IP addresses, who is speaking at any moment, and how much audio and video each sends.
+Sound, video and screen sharing go through the media server (SFU) your homeserver names. If someone in the call uses another homeserver, your device also connects to the media server they use, to hear and see them. In encrypted rooms everything is end-to-end encrypted, so a media server cannot see or hear it. It does see who is in the call and when, their IP addresses, who is speaking at any moment, and how much audio and video each sends.
+
+Some homeservers have a separate service that lets people into the media server. That service sees your IP address and gets your Matrix ID, your device's ID and the room's ID. If it belongs to someone else's homeserver, the app first asks that homeserver whether the service is its own.
+
+To find out at which address a media server can reach your device, the app asks the STUN servers that the media server names. LiveKit, the software many media servers run, names servers of Twilio and Google unless it is set up otherwise. If a media server names none, the Android app asks two of Google's. A STUN server sees your IP address, and nothing about your account, the room or who is in the call.
 
 **On Android.** When someone calls you while the device is locked, Smaltino can show the call over the lock screen: who is calling, with their picture, and nothing else of your account. With "Show in notifications" set to "Nothing", it shows only that there is a call.
 
@@ -168,7 +172,7 @@ For the push gateway, the update server, links.smaltino.org and app.smaltino.org
 
 The push gateway and the update server keep their logs, with the IP addresses and user agents of the devices that contact them, for at most 15 days. links.smaltino.org and app.smaltino.org keep none.
 
-Your homeserver, Google, Apple, GitHub, Giphy, OpenStreetMap, Signal, a Mastodon server you take emoji from, a UnifiedPush distributor you choose and your browser's push service decide for themselves what they keep; their own privacy policies apply. This website is hosted on GitHub Pages, which sees your IP address when you visit it.
+Your homeserver, Google, Apple, GitHub, Giphy, OpenStreetMap, Signal, a Mastodon server you take emoji from, a UnifiedPush distributor you choose, your browser's push service, and the media servers and STUN servers of your calls decide for themselves what they keep; their own privacy policies apply. This website is hosted on GitHub Pages, which sees your IP address when you visit it.
 
 You can ask for the data about you, and ask to have it corrected or deleted, to restrict its use or to object to it: write to [hello@smaltino.org](mailto:hello@smaltino.org). You can also complain to the Dutch Data Protection Authority, the [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/en).
 
